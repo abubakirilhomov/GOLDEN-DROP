@@ -29,6 +29,9 @@
 - **Исполнитель:** Antigravity Agent
 - **Период:** 2026-11-20 21:30 → 2026-11-20 21:46
 - **Созданные файлы:**
+  - `src/components/auth/LoginForm.jsx` — компонент формы входа с валидацией, переключателем видимости пароля и редиректом
+  - `src/components/auth/RegisterForm.jsx` — компонент формы регистрации с валидацией пароля и подтверждения
+  - `src/api/auth.api.js` — модуль API авторизации (login, register, getMe, refresh) с mock-fallback
   - `src/components/auth/AuthGuard.jsx` — защита маршрутов `/inventory`, `/profile`, `/deposit`, `/cases/:id`
   - `src/components/ui/WearBar.jsx` — шкала износа скина (float от FN до BS)
   - `src/components/ui/RarityStrip.jsx` — полоска шансов/редкости для кейсов и скинов
