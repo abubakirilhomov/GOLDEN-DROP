@@ -12,10 +12,11 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import NotFoundPage from './pages/NotFoundPage';
 
-export const router = createBrowserRouter([
+export const routes = [
   {
     path: '/',
     element: <Layout />,
+    errorElement: <NotFoundPage />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'cases', element: <CasesPage /> },
@@ -52,9 +53,12 @@ export const router = createBrowserRouter([
           </AuthGuard>
         ),
       },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'register', element: <RegisterPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-  { path: '/login', element: <LoginPage /> },
-  { path: '/register', element: <RegisterPage /> },
-]);
+];
+
+export const router = createBrowserRouter(routes);
+export default router;
