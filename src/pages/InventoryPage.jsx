@@ -101,8 +101,13 @@ export default function InventoryPage() {
               style={{ borderBottomColor: item.skin.rarity === 'GOLD' ? '#FFD700' : undefined }}
             >
               {/* Image */}
-              <div className="h-28 bg-[#232731] flex items-center justify-center relative">
-                <FiBriefcase size={36} className="text-[#2D323D]" />
+              <div className="h-28 bg-[#232731] flex items-center justify-center relative p-2">
+                <img
+                  src={item.skin.image}
+                  alt={item.skin.name}
+                  loading="lazy"
+                  className="h-20 w-auto object-contain"
+                />
                 {item.skin.statTrak && (
                   <span className="absolute top-2 left-2 text-[9px] px-1 py-0.5 bg-[#E8A33D]/20 text-[#E8A33D] rounded font-medium">
                     ST™

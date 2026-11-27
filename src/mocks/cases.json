@@ -8,15 +8,69 @@
     "isNew": false,
     "isHot": true,
     "contents": [
-      { "skinId": "mac10-lapis-gator", "name": "MAC-10 | Lapis Gator", "weapon": "MAC-10", "rarity": "CONSUMER" },
-      { "skinId": "nova-predator", "name": "Nova | Predator", "weapon": "Nova", "rarity": "CONSUMER" },
-      { "skinId": "usp-s-flashback", "name": "USP-S | Flashback", "weapon": "USP-S", "rarity": "INDUSTRIAL" },
-      { "skinId": "mp9-bulldozer", "name": "MP9 | Bulldozer", "weapon": "MP9", "rarity": "INDUSTRIAL" },
-      { "skinId": "famas-meltdown", "name": "FAMAS | Meltdown", "weapon": "FAMAS", "rarity": "MILSPEC" },
-      { "skinId": "ak47-wasteland-rebel", "name": "AK-47 | Wasteland Rebel", "weapon": "AK-47", "rarity": "RESTRICTED" },
-      { "skinId": "m4a1-s-cyrex", "name": "M4A1-S | Cyrex", "weapon": "M4A1-S", "rarity": "CLASSIFIED" },
-      { "skinId": "awp-hyper-beast", "name": "AWP | Hyper Beast", "weapon": "AWP", "rarity": "COVERT" },
-      { "skinId": "karambit-gamma-doppler", "name": "★ Karambit | Gamma Doppler", "weapon": "Karambit", "rarity": "GOLD" }
+      {
+        "skinId": "mac10-lapis-gator",
+        "name": "MAC-10 | Lapis Gator",
+        "weapon": "MAC-10",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/mac10-lapis-gator.png"
+      },
+      {
+        "skinId": "nova-predator",
+        "name": "Nova | Predator",
+        "weapon": "Nova",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/nova-predator.png"
+      },
+      {
+        "skinId": "usp-s-flashback",
+        "name": "USP-S | Flashback",
+        "weapon": "USP-S",
+        "rarity": "INDUSTRIAL",
+        "image": "/images/skins/usp-flashback.png"
+      },
+      {
+        "skinId": "mp9-bulldozer",
+        "name": "MP9 | Bulldozer",
+        "weapon": "MP9",
+        "rarity": "INDUSTRIAL",
+        "image": "/images/skins/mp9-bulldozer.png"
+      },
+      {
+        "skinId": "famas-meltdown",
+        "name": "FAMAS | Meltdown",
+        "weapon": "FAMAS",
+        "rarity": "MILSPEC",
+        "image": "/images/skins/famas-meltdown.png"
+      },
+      {
+        "skinId": "ak47-wasteland-rebel",
+        "name": "AK-47 | Wasteland Rebel",
+        "weapon": "AK-47",
+        "rarity": "RESTRICTED",
+        "image": "/images/skins/ak47-wasteland.png"
+      },
+      {
+        "skinId": "m4a1-s-cyrex",
+        "name": "M4A1-S | Cyrex",
+        "weapon": "M4A1-S",
+        "rarity": "CLASSIFIED",
+        "image": "/images/skins/m4a1s-cyrex.png"
+      },
+      {
+        "skinId": "awp-hyper-beast",
+        "name": "AWP | Hyper Beast",
+        "weapon": "AWP",
+        "rarity": "COVERT",
+        "image": "/images/skins/awp-hyper-beast.png"
+      },
+      {
+        "skinId": "karambit-gamma-doppler",
+        "name": "★ Karambit | Gamma Doppler",
+        "weapon": "Karambit",
+        "rarity": "GOLD",
+        "image": "/images/skins/karambit-gamma-doppler.png"
+      }
     ]
   },
   {
@@ -28,14 +82,62 @@
     "isNew": true,
     "isHot": false,
     "contents": [
-      { "skinId": "p250-hat-trick", "name": "P250 | Hat Trick", "weapon": "P250", "rarity": "CONSUMER" },
-      { "skinId": "nova-clear-polymer", "name": "Nova | Clear Polymer", "weapon": "Nova", "rarity": "CONSUMER" },
-      { "skinId": "ump45-exposure", "name": "UMP-45 | Exposure", "weapon": "UMP-45", "rarity": "INDUSTRIAL" },
-      { "skinId": "negev-mjolnir", "name": "Negev | Mjölnir", "weapon": "Negev", "rarity": "MILSPEC" },
-      { "skinId": "glock-18-vogue", "name": "Glock-18 | Vogue", "weapon": "Glock-18", "rarity": "RESTRICTED" },
-      { "skinId": "m4a4-tooth-fairy", "name": "M4A4 | Tooth Fairy", "weapon": "M4A4", "rarity": "CLASSIFIED" },
-      { "skinId": "desert-eagle-printstream", "name": "Desert Eagle | Printstream", "weapon": "Desert Eagle", "rarity": "COVERT" },
-      { "skinId": "butterfly-knife-doppler", "name": "★ Butterfly Knife | Doppler", "weapon": "Butterfly Knife", "rarity": "GOLD" }
+      {
+        "skinId": "p250-hat-trick",
+        "name": "P250 | Cassette",
+        "weapon": "P250",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/p250-hat-trick.png"
+      },
+      {
+        "skinId": "nova-clear-polymer",
+        "name": "Nova | Clear Polymer",
+        "weapon": "Nova",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/nova-clear-polymer.png"
+      },
+      {
+        "skinId": "ump45-exposure",
+        "name": "UMP-45 | Exposure",
+        "weapon": "UMP-45",
+        "rarity": "INDUSTRIAL",
+        "image": "/images/skins/ump45-exposure.png"
+      },
+      {
+        "skinId": "negev-mjolnir",
+        "name": "Negev | Mjölnir",
+        "weapon": "Negev",
+        "rarity": "MILSPEC",
+        "image": "/images/skins/negev-mjolnir.png"
+      },
+      {
+        "skinId": "glock-18-vogue",
+        "name": "Glock-18 | Vogue",
+        "weapon": "Glock-18",
+        "rarity": "RESTRICTED",
+        "image": "/images/skins/glock-vogue.png"
+      },
+      {
+        "skinId": "m4a4-tooth-fairy",
+        "name": "M4A4 | Tooth Fairy",
+        "weapon": "M4A4",
+        "rarity": "CLASSIFIED",
+        "image": "/images/skins/m4a4-tooth-fairy.png"
+      },
+      {
+        "skinId": "desert-eagle-printstream",
+        "name": "Desert Eagle | Printstream",
+        "weapon": "Desert Eagle",
+        "rarity": "COVERT",
+        "image": "/images/skins/deagle-printstream.png"
+      },
+      {
+        "skinId": "butterfly-knife-doppler",
+        "name": "★ Butterfly Knife | Doppler",
+        "weapon": "Butterfly Knife",
+        "rarity": "GOLD",
+        "image": "/images/skins/butterfly-doppler.png"
+      }
     ]
   },
   {
@@ -47,14 +149,62 @@
     "isNew": true,
     "isHot": true,
     "contents": [
-      { "skinId": "p2000-harbor", "name": "P2000 | Harbor", "weapon": "P2000", "rarity": "CONSUMER" },
-      { "skinId": "xm1014-entombed", "name": "XM1014 | Entombed", "weapon": "XM1014", "rarity": "CONSUMER" },
-      { "skinId": "mp5-sd-phosphor", "name": "MP5-SD | Phosphor", "weapon": "MP5-SD", "rarity": "INDUSTRIAL" },
-      { "skinId": "sg553-duality", "name": "SG 553 | Duality", "weapon": "SG 553", "rarity": "MILSPEC" },
-      { "skinId": "ak47-vulcan", "name": "AK-47 | Vulcan", "weapon": "AK-47", "rarity": "RESTRICTED" },
-      { "skinId": "usp-s-printstream", "name": "USP-S | Printstream", "weapon": "USP-S", "rarity": "CLASSIFIED" },
-      { "skinId": "awp-chromatic-aberration", "name": "AWP | Chromatic Aberration", "weapon": "AWP", "rarity": "COVERT" },
-      { "skinId": "m9-bayonet-fade", "name": "★ M9 Bayonet | Fade", "weapon": "M9 Bayonet", "rarity": "GOLD" }
+      {
+        "skinId": "p2000-harbor",
+        "name": "P2000 | Lifted Spirits",
+        "weapon": "P2000",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/p2000-harbor.png"
+      },
+      {
+        "skinId": "xm1014-entombed",
+        "name": "XM1014 | Entombed",
+        "weapon": "XM1014",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/xm1014-entombed.png"
+      },
+      {
+        "skinId": "mp5-sd-phosphor",
+        "name": "MP5-SD | Phosphor",
+        "weapon": "MP5-SD",
+        "rarity": "INDUSTRIAL",
+        "image": "/images/skins/mp5sd-phosphor.png"
+      },
+      {
+        "skinId": "sg553-duality",
+        "name": "SG 553 | Cyberforce",
+        "weapon": "SG 553",
+        "rarity": "MILSPEC",
+        "image": "/images/skins/sg553-duality.png"
+      },
+      {
+        "skinId": "ak47-vulcan",
+        "name": "AK-47 | Vulcan",
+        "weapon": "AK-47",
+        "rarity": "RESTRICTED",
+        "image": "/images/skins/ak47-vulcan.png"
+      },
+      {
+        "skinId": "usp-s-printstream",
+        "name": "USP-S | Printstream",
+        "weapon": "USP-S",
+        "rarity": "CLASSIFIED",
+        "image": "/images/skins/usp-printstream.png"
+      },
+      {
+        "skinId": "awp-chromatic-aberration",
+        "name": "AWP | Chromatic Aberration",
+        "weapon": "AWP",
+        "rarity": "COVERT",
+        "image": "/images/skins/awp-chromatic.png"
+      },
+      {
+        "skinId": "m9-bayonet-fade",
+        "name": "★ M9 Bayonet | Fade",
+        "weapon": "M9 Bayonet",
+        "rarity": "GOLD",
+        "image": "/images/skins/m9-fade.png"
+      }
     ]
   },
   {
@@ -66,14 +216,62 @@
     "isNew": true,
     "isHot": true,
     "contents": [
-      { "skinId": "r8-revolver-crazy-8", "name": "R8 Revolver | Crazy 8", "weapon": "R8 Revolver", "rarity": "CONSUMER" },
-      { "skinId": "nova-toy-soldier", "name": "Nova | Toy Soldier", "weapon": "Nova", "rarity": "CONSUMER" },
-      { "skinId": "five-seven-hybrid", "name": "Five-SeveN | Hybrid", "weapon": "Five-SeveN", "rarity": "INDUSTRIAL" },
-      { "skinId": "famas-invisible-king", "name": "FAMAS | Invisible King", "weapon": "FAMAS", "rarity": "MILSPEC" },
-      { "skinId": "m4a1-s-emphorosaur", "name": "M4A1-S | Emphorosaur-S", "weapon": "M4A1-S", "rarity": "RESTRICTED" },
-      { "skinId": "glock18-rime", "name": "Glock-18 | Rime", "weapon": "Glock-18", "rarity": "CLASSIFIED" },
-      { "skinId": "ak47-inheritance", "name": "AK-47 | Inheritance", "weapon": "AK-47", "rarity": "COVERT" },
-      { "skinId": "talon-knife-vanilla", "name": "★ Talon Knife | Vanilla", "weapon": "Talon Knife", "rarity": "GOLD" }
+      {
+        "skinId": "r8-revolver-crazy-8",
+        "name": "R8 Revolver | Crazy 8",
+        "weapon": "R8 Revolver",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/r8-crazy8.png"
+      },
+      {
+        "skinId": "nova-toy-soldier",
+        "name": "Nova | Toy Soldier",
+        "weapon": "Nova",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/nova-toy-soldier.png"
+      },
+      {
+        "skinId": "five-seven-hybrid",
+        "name": "Five-SeveN | Hybrid",
+        "weapon": "Five-SeveN",
+        "rarity": "INDUSTRIAL",
+        "image": "/images/skins/fiveseven-hybrid.png"
+      },
+      {
+        "skinId": "famas-invisible-king",
+        "name": "FAMAS | ZX Spectron",
+        "weapon": "FAMAS",
+        "rarity": "MILSPEC",
+        "image": "/images/skins/famas-invisible-king.png"
+      },
+      {
+        "skinId": "m4a1-s-emphorosaur",
+        "name": "M4A1-S | Emphorosaur-S",
+        "weapon": "M4A1-S",
+        "rarity": "RESTRICTED",
+        "image": "/images/skins/m4a1s-emphorosaur.png"
+      },
+      {
+        "skinId": "glock18-rime",
+        "name": "Glock-18 | Block-18",
+        "weapon": "Glock-18",
+        "rarity": "CLASSIFIED",
+        "image": "/images/skins/glock-rime.png"
+      },
+      {
+        "skinId": "ak47-inheritance",
+        "name": "AK-47 | Inheritance",
+        "weapon": "AK-47",
+        "rarity": "COVERT",
+        "image": "/images/skins/ak47-inheritance.png"
+      },
+      {
+        "skinId": "talon-knife-vanilla",
+        "name": "★ Talon Knife",
+        "weapon": "Talon Knife",
+        "rarity": "GOLD",
+        "image": "/images/skins/talon-vanilla.png"
+      }
     ]
   },
   {
@@ -85,13 +283,55 @@
     "isNew": false,
     "isHot": false,
     "contents": [
-      { "skinId": "g3sg1-dream-glade", "name": "G3SG1 | Dream Glade", "weapon": "G3SG1", "rarity": "CONSUMER" },
-      { "skinId": "m249-deep-relief", "name": "M249 | Deep Relief", "weapon": "M249", "rarity": "INDUSTRIAL" },
-      { "skinId": "usp-s-ticket-to-hell", "name": "USP-S | Ticket to Hell", "weapon": "USP-S", "rarity": "MILSPEC" },
-      { "skinId": "ak47-nightwish", "name": "AK-47 | Nightwish", "weapon": "AK-47", "rarity": "RESTRICTED" },
-      { "skinId": "awp-welcome-to-the-jungle", "name": "AWP | Welcome to the Jungle", "weapon": "AWP", "rarity": "CLASSIFIED" },
-      { "skinId": "m4a4-spider-lily", "name": "M4A4 | Spider Lily", "weapon": "M4A4", "rarity": "COVERT" },
-      { "skinId": "karambit-black-laminate", "name": "★ Karambit | Black Laminate", "weapon": "Karambit", "rarity": "GOLD" }
+      {
+        "skinId": "g3sg1-dream-glade",
+        "name": "G3SG1 | Dream Glade",
+        "weapon": "G3SG1",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/g3sg1-dream-glade.png"
+      },
+      {
+        "skinId": "m249-deep-relief",
+        "name": "M249 | Deep Relief",
+        "weapon": "M249",
+        "rarity": "INDUSTRIAL",
+        "image": "/images/skins/m249-deep-relief.png"
+      },
+      {
+        "skinId": "usp-s-ticket-to-hell",
+        "name": "USP-S | Ticket to Hell",
+        "weapon": "USP-S",
+        "rarity": "MILSPEC",
+        "image": "/images/skins/usp-ticket-to-hell.png"
+      },
+      {
+        "skinId": "ak47-nightwish",
+        "name": "AK-47 | Nightwish",
+        "weapon": "AK-47",
+        "rarity": "RESTRICTED",
+        "image": "/images/skins/ak47-nightwish.png"
+      },
+      {
+        "skinId": "awp-welcome-to-the-jungle",
+        "name": "M4A1-S | Welcome to the Jungle",
+        "weapon": "M4A1-S",
+        "rarity": "CLASSIFIED",
+        "image": "/images/skins/awp-jungle.png"
+      },
+      {
+        "skinId": "m4a4-spider-lily",
+        "name": "M4A4 | Spider Lily",
+        "weapon": "M4A4",
+        "rarity": "COVERT",
+        "image": "/images/skins/m4a4-spider-lily.png"
+      },
+      {
+        "skinId": "karambit-black-laminate",
+        "name": "★ Karambit | Black Laminate",
+        "weapon": "Karambit",
+        "rarity": "GOLD",
+        "image": "/images/skins/karambit-black-laminate.png"
+      }
     ]
   },
   {
@@ -103,13 +343,55 @@
     "isNew": false,
     "isHot": false,
     "contents": [
-      { "skinId": "nova-clear-polymer-2", "name": "Nova | Clear Polymer", "weapon": "Nova", "rarity": "CONSUMER" },
-      { "skinId": "p250-visions", "name": "P250 | Visions", "weapon": "P250", "rarity": "INDUSTRIAL" },
-      { "skinId": "five-seven-scrawl", "name": "Five-SeveN | Scrawl", "weapon": "Five-SeveN", "rarity": "MILSPEC" },
-      { "skinId": "m4a1-s-noise-suppressor", "name": "M4A1-S | Noise Suppressor", "weapon": "M4A1-S", "rarity": "RESTRICTED" },
-      { "skinId": "glock18-winterized", "name": "Glock-18 | Winterized", "weapon": "Glock-18", "rarity": "CLASSIFIED" },
-      { "skinId": "awp-recoil", "name": "AWP | Recoil", "weapon": "AWP", "rarity": "COVERT" },
-      { "skinId": "stiletto-knife-fade", "name": "★ Stiletto Knife | Fade", "weapon": "Stiletto Knife", "rarity": "GOLD" }
+      {
+        "skinId": "nova-clear-polymer-2",
+        "name": "Nova | Clear Polymer",
+        "weapon": "Nova",
+        "rarity": "CONSUMER",
+        "image": "/images/skins/nova-clear-polymer.png"
+      },
+      {
+        "skinId": "p250-visions",
+        "name": "P250 | Visions",
+        "weapon": "P250",
+        "rarity": "INDUSTRIAL",
+        "image": "/images/skins/p250-visions.png"
+      },
+      {
+        "skinId": "five-seven-scrawl",
+        "name": "Five-SeveN | Scrawl",
+        "weapon": "Five-SeveN",
+        "rarity": "MILSPEC",
+        "image": "/images/skins/fiveseven-scrawl.png"
+      },
+      {
+        "skinId": "m4a1-s-noise-suppressor",
+        "name": "M4A1-S | Black Lotus",
+        "weapon": "M4A1-S",
+        "rarity": "RESTRICTED",
+        "image": "/images/skins/m4a1s-noise.png"
+      },
+      {
+        "skinId": "glock18-winterized",
+        "name": "Glock-18 | Winterized",
+        "weapon": "Glock-18",
+        "rarity": "CLASSIFIED",
+        "image": "/images/skins/glock-winterized.png"
+      },
+      {
+        "skinId": "awp-recoil",
+        "name": "AWP | Neo-Noir",
+        "weapon": "AWP",
+        "rarity": "COVERT",
+        "image": "/images/skins/awp-recoil.png"
+      },
+      {
+        "skinId": "stiletto-knife-fade",
+        "name": "★ Stiletto Knife | Fade",
+        "weapon": "Stiletto Knife",
+        "rarity": "GOLD",
+        "image": "/images/skins/stiletto-fade.png"
+      }
     ]
   },
   {
@@ -121,12 +403,48 @@
     "isNew": false,
     "isHot": false,
     "contents": [
-      { "skinId": "awp-dragon-lore", "name": "AWP | Dragon Lore", "weapon": "AWP", "rarity": "COVERT" },
-      { "skinId": "ak47-fire-serpent", "name": "AK-47 | Fire Serpent", "weapon": "AK-47", "rarity": "COVERT" },
-      { "skinId": "m4a4-howl", "name": "M4A4 | Howl", "weapon": "M4A4", "rarity": "COVERT" },
-      { "skinId": "karambit-fade", "name": "★ Karambit | Fade", "weapon": "Karambit", "rarity": "GOLD" },
-      { "skinId": "butterfly-knife-fade", "name": "★ Butterfly Knife | Fade", "weapon": "Butterfly Knife", "rarity": "GOLD" },
-      { "skinId": "sport-gloves-pandoras-box", "name": "★ Sport Gloves | Pandora's Box", "weapon": "Sport Gloves", "rarity": "GOLD" }
+      {
+        "skinId": "awp-dragon-lore",
+        "name": "AWP | Dragon Lore",
+        "weapon": "AWP",
+        "rarity": "COVERT",
+        "image": "/images/skins/awp-dragon-lore.png"
+      },
+      {
+        "skinId": "ak47-fire-serpent",
+        "name": "AK-47 | Fire Serpent",
+        "weapon": "AK-47",
+        "rarity": "COVERT",
+        "image": "/images/skins/ak47-fire-serpent.png"
+      },
+      {
+        "skinId": "m4a4-howl",
+        "name": "M4A4 | Howl",
+        "weapon": "M4A4",
+        "rarity": "COVERT",
+        "image": "/images/skins/m4a4-howl.png"
+      },
+      {
+        "skinId": "karambit-fade",
+        "name": "★ Karambit | Fade",
+        "weapon": "Karambit",
+        "rarity": "GOLD",
+        "image": "/images/skins/karambit-fade.png"
+      },
+      {
+        "skinId": "butterfly-knife-fade",
+        "name": "★ Butterfly Knife | Fade",
+        "weapon": "Butterfly Knife",
+        "rarity": "GOLD",
+        "image": "/images/skins/butterfly-fade.png"
+      },
+      {
+        "skinId": "sport-gloves-pandoras-box",
+        "name": "★ Sport Gloves | Pandora's Box",
+        "weapon": "Sport Gloves",
+        "rarity": "GOLD",
+        "image": "/images/skins/gloves-pandora.png"
+      }
     ]
   },
   {
@@ -138,12 +456,48 @@
     "isNew": false,
     "isHot": true,
     "contents": [
-      { "skinId": "karambit-doppler", "name": "★ Karambit | Doppler", "weapon": "Karambit", "rarity": "GOLD" },
-      { "skinId": "m9-bayonet-marble-fade", "name": "★ M9 Bayonet | Marble Fade", "weapon": "M9 Bayonet", "rarity": "GOLD" },
-      { "skinId": "butterfly-knife-tiger-tooth", "name": "★ Butterfly Knife | Tiger Tooth", "weapon": "Butterfly Knife", "rarity": "GOLD" },
-      { "skinId": "talon-knife-doppler", "name": "★ Talon Knife | Doppler", "weapon": "Talon Knife", "rarity": "GOLD" },
-      { "skinId": "stiletto-knife-marble-fade", "name": "★ Stiletto Knife | Marble Fade", "weapon": "Stiletto Knife", "rarity": "GOLD" },
-      { "skinId": "ursus-knife-fade", "name": "★ Ursus Knife | Fade", "weapon": "Ursus Knife", "rarity": "GOLD" }
+      {
+        "skinId": "karambit-doppler",
+        "name": "★ Karambit | Doppler",
+        "weapon": "Karambit",
+        "rarity": "GOLD",
+        "image": "/images/skins/karambit-doppler.png"
+      },
+      {
+        "skinId": "m9-bayonet-marble-fade",
+        "name": "★ M9 Bayonet | Marble Fade",
+        "weapon": "M9 Bayonet",
+        "rarity": "GOLD",
+        "image": "/images/skins/m9-marble-fade.png"
+      },
+      {
+        "skinId": "butterfly-knife-tiger-tooth",
+        "name": "★ Butterfly Knife | Tiger Tooth",
+        "weapon": "Butterfly Knife",
+        "rarity": "GOLD",
+        "image": "/images/skins/butterfly-tiger-tooth.png"
+      },
+      {
+        "skinId": "talon-knife-doppler",
+        "name": "★ Talon Knife | Doppler",
+        "weapon": "Talon Knife",
+        "rarity": "GOLD",
+        "image": "/images/skins/talon-doppler.png"
+      },
+      {
+        "skinId": "stiletto-knife-marble-fade",
+        "name": "★ Stiletto Knife | Marble Fade",
+        "weapon": "Stiletto Knife",
+        "rarity": "GOLD",
+        "image": "/images/skins/stiletto-marble-fade.png"
+      },
+      {
+        "skinId": "ursus-knife-fade",
+        "name": "★ Ursus Knife | Fade",
+        "weapon": "Ursus Knife",
+        "rarity": "GOLD",
+        "image": "/images/skins/ursus-fade.png"
+      }
     ]
   }
 ]

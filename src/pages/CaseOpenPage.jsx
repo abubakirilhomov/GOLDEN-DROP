@@ -56,6 +56,7 @@ export default function CaseOpenPage() {
           name: won.name,
           weapon: won.weapon,
           rarity: won.rarity,
+          image: won.image,
         },
         condition: 'MW',
         float: 0.0834,
@@ -99,11 +100,18 @@ export default function CaseOpenPage() {
           <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-[#E8A33D] z-20 shadow-[0_0_8px_#E8A33D]" />
 
           {openedItem ? (
-            <div className="flex flex-col items-center gap-2 animate-fadeIn z-10">
+            <div className="flex flex-col items-center gap-2 animate-fadeIn z-10 py-2">
+              {openedItem.skin.image && (
+                <img
+                  src={openedItem.skin.image}
+                  alt={openedItem.skin.name}
+                  className="h-20 w-auto object-contain"
+                />
+              )}
               <Badge rarity={openedItem.skin.rarity}>
                 {openedItem.skin.rarity}
               </Badge>
-              <span className="font-heading text-2xl text-[#E8EAEE]">{openedItem.skin.name}</span>
+              <span className="font-heading text-xl text-[#E8EAEE]">{openedItem.skin.name}</span>
               <PriceTag price={openedItem.price} size="sm" />
             </div>
           ) : isOpening ? (
@@ -113,7 +121,11 @@ export default function CaseOpenPage() {
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2 text-[#8C93A1]">
-              <FiPackage className="text-4xl opacity-40" />
+              <img
+                src={caseItem.image}
+                alt={caseItem.name}
+                className="h-28 w-auto object-contain opacity-90"
+              />
               <span className="text-xs">Нажмите кнопку ниже для открытия</span>
             </div>
           )}
@@ -167,8 +179,17 @@ export default function CaseOpenPage() {
                   <div className="flex justify-between items-center">
                     <Badge rarity={skin.rarity} />
                   </div>
-                  <div className="h-24 bg-[#13151A] rounded-[4px] flex items-center justify-center my-1">
-                    <span className="text-[11px] text-[#8C93A1] font-mono">{skin.weapon}</span>
+                  <div className="h-24 bg-[#13151A] rounded-[4px] flex items-center justify-center my-1 p-2">
+                    {skin.image ? (
+                      <img
+                        src={skin.image}
+                        alt={skin.name}
+                        loading="lazy"
+                        className="h-20 w-auto object-contain"
+                      />
+                    ) : (
+                      <span className="text-[11px] text-[#8C93A1] font-mono">{skin.weapon}</span>
+                    )}
                   </div>
                   <p className="text-xs font-medium text-[#E8EAEE] leading-tight line-clamp-1">
                     {skin.name}

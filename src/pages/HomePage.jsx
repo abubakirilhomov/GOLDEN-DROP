@@ -8,11 +8,11 @@ import casesData from '../mocks/cases.json';
 
 // Mock live drops
 const LIVE_DROPS = [
-  { id: 1, user: 'Player42', skin: 'AWP | Dragon Lore', rarity: 'COVERT', price: 25000, caseId: 'gold-case' },
-  { id: 2, user: 'SkinKing', skin: 'Desert Eagle | Printstream', rarity: 'COVERT', price: 6900, caseId: 'fracture-case' },
-  { id: 3, user: 'CS_Trader', skin: 'AK-47 | Vulcan', rarity: 'RESTRICTED', price: 1200, caseId: 'revolution-case' },
-  { id: 4, user: 'GammaOpener', skin: 'M4A1-S | Cyrex', rarity: 'CLASSIFIED', price: 890, caseId: 'gamma-case' },
-  { id: 5, user: 'TopTrader', skin: 'Butterfly Knife | Fade', rarity: 'GOLD', price: 42000, caseId: 'knife-case' },
+  { id: 1, user: 'Player42', skin: 'AWP | Dragon Lore', image: '/images/skins/awp-dragon-lore.png', rarity: 'COVERT', price: 25000, caseId: 'gold-case' },
+  { id: 2, user: 'SkinKing', skin: 'Desert Eagle | Printstream', image: '/images/skins/deagle-printstream.png', rarity: 'COVERT', price: 6900, caseId: 'fracture-case' },
+  { id: 3, user: 'CS_Trader', skin: 'AK-47 | Vulcan', image: '/images/skins/ak47-vulcan.png', rarity: 'RESTRICTED', price: 1200, caseId: 'revolution-case' },
+  { id: 4, user: 'GammaOpener', skin: 'M4A1-S | Cyrex', image: '/images/skins/m4a1s-cyrex.png', rarity: 'CLASSIFIED', price: 890, caseId: 'gamma-case' },
+  { id: 5, user: 'TopTrader', skin: '★ Butterfly Knife | Fade', image: '/images/skins/butterfly-fade.png', rarity: 'GOLD', price: 42000, caseId: 'knife-case' },
 ];
 
 const STATS = [
@@ -89,9 +89,14 @@ export default function HomePage() {
               to={`/cases/${cs.id}`}
               className="group bg-[#1B1E25] border border-[#2D323D] rounded-lg overflow-hidden hover:border-[#E8A33D]/40 transition-colors"
             >
-              {/* Case image placeholder */}
-              <div className="h-36 bg-[#232731] flex items-center justify-center">
-                <FiPackage size={40} className="text-[#2D323D]" />
+              {/* Case image */}
+              <div className="h-36 bg-[#232731] flex items-center justify-center p-3">
+                <img
+                  src={cs.image}
+                  alt={cs.name}
+                  loading="lazy"
+                  className="h-28 w-auto object-contain"
+                />
               </div>
 
               <div className="p-3 flex flex-col gap-2">
@@ -130,8 +135,13 @@ export default function HomePage() {
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-8 h-8 rounded bg-[#232731] flex items-center justify-center shrink-0">
-                  <FiPackage size={14} className="text-[#8C93A1]" />
+                <div className="w-10 h-8 rounded bg-[#232731] flex items-center justify-center shrink-0 p-1">
+                  <img
+                    src={drop.image}
+                    alt={drop.skin}
+                    loading="lazy"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm text-[#E8EAEE] font-medium truncate">{drop.skin}</p>

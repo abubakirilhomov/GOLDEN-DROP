@@ -137,8 +137,13 @@ export default function MarketPage() {
             >
               {/* Skin name + seller */}
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded bg-[#232731] flex items-center justify-center shrink-0">
-                  <FiPackage size={18} className="text-[#2D323D]" />
+                <div className="w-12 h-10 rounded bg-[#232731] flex items-center justify-center shrink-0 p-1">
+                  <img
+                    src={listing.skin.image}
+                    alt={listing.skin.name}
+                    loading="lazy"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm text-[#E8EAEE] font-medium truncate">

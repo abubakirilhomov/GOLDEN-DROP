@@ -55,8 +55,13 @@ export default function CasesPage() {
             className="bg-[#1B1E25] border border-[#2D323D] rounded-lg overflow-hidden flex flex-col"
           >
             {/* Image */}
-            <div className="h-36 bg-[#232731] flex items-center justify-center relative">
-              <FiPackage size={48} className="text-[#2D323D]" />
+            <div className="h-36 bg-[#232731] flex items-center justify-center relative p-3">
+              <img
+                src={cs.image}
+                alt={cs.name}
+                loading="lazy"
+                className="h-28 w-auto object-contain"
+              />
               {/* Badges */}
               <div className="absolute top-2 left-2 flex gap-1">
                 {cs.isNew && (
