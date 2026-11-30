@@ -11,7 +11,7 @@
 
 | Метрика | Значение |
 |---|---|
-| Всего завершено | 17 |
+| Всего завершено | 21 |
 | Фаза 1 | 9 / 9 |
 | Фаза 2 | 3 / 4 |
 | Фаза 3 | 0 / 5 |
@@ -20,10 +20,31 @@
 | Фаза 6 | 0 / 3 |
 | Фаза 7 | 0 / 3 |
 | Фаза 8 (Бэкенд) | 5 / 5 |
+| Фаза 9 (Бэкенд v2) | 4 / 4 |
 
 ---
 
 ## Завершённые задачи
+
+### ✅ TASK-806 .. TASK-809: Фаза 9 (Бэкенд `backendofgoldendrop`)
+- **Фаза:** 9
+- **Исполнитель:** Малик (Antigravity Agent)
+- **Период:** 2026-11-30 19:17 → 2026-11-30 19:21
+- **Созданные файлы:**
+  - `src/routes/upgrade.routes.js` — `GET /api/upgrade/targets`, `POST /api/upgrade`
+  - `src/routes/battles.routes.js` — `GET /api/battles`, `POST /api/battles`, `POST /api/battles/:id/join`, `POST /api/battles/:id/start`
+  - `src/routes/admin.routes.js` — Admin CRUD для кейсов/промокодов и корректировка баланса пользователей
+- **Обновлённые файлы:**
+  - `package.json` — добавлен флаг `--experimental-sqlite` в скрипты `start`, `dev`, `seed`, `test`
+  - `src/db/database.js` — таблицы `battles`, `battle_participants` и миграция `users.role`
+  - `src/middleware/auth.js` — middleware `requireAdmin` (`403 FORBIDDEN`)
+  - `src/utils/formatters.js` — поле `role` в `formatUser`
+  - `src/server.js` — подключение `/api/upgrade`, `/api/battles`, `/api/admin`
+  - `tests/api.test.js` — добавлены 3 интеграционных теста (итого 10/10)
+  - `API.md` — документация разделов 9, 10, 11
+- **Тестирование:** `npm test` — 10/10 тестов пройдено (0 ошибок).
+
+---
 
 ### ✅ TASK-801 .. TASK-805: Фаза 8 (Бэкенд `backendofgoldendrop`)
 - **Фаза:** 8
