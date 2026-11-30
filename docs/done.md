@@ -1,6 +1,6 @@
 # ✅ Завершённые задачи (Done Log)
 
-> **Последнее обновление:** 2026-11-30 19:02
+> **Последнее обновление:** 2026-11-30 19:37
 >
 > Этот файл — лог всех завершённых задач. Агенты записывают сюда задачи после завершения,
 > перенося их из `task.md`. Формат записи описан в `rules.md`.
@@ -11,7 +11,7 @@
 
 | Метрика | Значение |
 |---|---|
-| Всего завершено | 21 |
+| Всего завершено | 25 |
 | Фаза 1 | 9 / 9 |
 | Фаза 2 | 3 / 4 |
 | Фаза 3 | 0 / 5 |
@@ -21,10 +21,28 @@
 | Фаза 7 | 0 / 3 |
 | Фаза 8 (Бэкенд) | 5 / 5 |
 | Фаза 9 (Бэкенд v2) | 4 / 4 |
+| Фаза 10 (Бэкенд v3) | 4 / 4 |
 
 ---
 
 ## Завершённые задачи
+
+### ✅ TASK-810 .. TASK-813: Фаза 10 (Бэкенд v3 `backend-of-goldendrop`)
+- **Фаза:** 10
+- **Исполнитель:** Малик (с AI-агентом)
+- **Период:** 2026-11-30 19:26 → 2026-11-30 19:35
+- **Созданные файлы:**
+  - `src/config/openapi.js` — OpenAPI 3.0 спецификация для всех эндпоинтов
+  - `src/routes/docs.routes.js` — Swagger UI (`/api/docs`) и `/api/openapi.json`
+  - `src/routes/leaderboard.routes.js` — `GET /api/leaderboard` (`inventory_value`, `cases_opened`, `best_drop`)
+  - `src/routes/notifications.routes.js` — `GET /api/notifications`, `PATCH /api/notifications/read`
+  - `src/utils/notifications.js` — хелпер создания уведомлений
+  - `src/db/backup.js` — скрипт снапшота SQLite БД
+- **Изменённые файлы:**
+  - `src/db/database.js`, `src/routes/market.routes.js`, `src/routes/battles.routes.js`, `src/routes/promo.routes.js`, `src/server.js`, `package.json`, `API.md`, `tests/api.test.js`
+- **Тестирование:** `npm test` — 11/11 тестов пройдено (0 ошибок).
+
+---
 
 ### ✅ TASK-806 .. TASK-809: Фаза 9 (Бэкенд `backendofgoldendrop`)
 - **Фаза:** 9
