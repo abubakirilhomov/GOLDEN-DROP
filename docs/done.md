@@ -1,6 +1,6 @@
 # ✅ Завершённые задачи (Done Log)
 
-> **Последнее обновление:** 2026-11-20 21:46
+> **Последнее обновление:** 2026-11-27 19:36
 >
 > Этот файл — лог всех завершённых задач. Агенты записывают сюда задачи после завершения,
 > перенося их из `task.md`. Формат записи описан в `rules.md`.
@@ -11,18 +11,44 @@
 
 | Метрика | Значение |
 |---|---|
-| Всего завершено | 12 |
+| Всего завершено | 17 |
 | Фаза 1 | 9 / 9 |
-| Фаза 2 | 3 / 3 |
+| Фаза 2 | 3 / 4 |
 | Фаза 3 | 0 / 5 |
 | Фаза 4 | 0 / 3 |
 | Фаза 5 | 0 / 4 |
 | Фаза 6 | 0 / 3 |
 | Фаза 7 | 0 / 3 |
+| Фаза 8 (Бэкенд) | 5 / 5 |
 
 ---
 
 ## Завершённые задачи
+
+### ✅ TASK-801 .. TASK-805: Фаза 8 (Бэкенд `backendofgoldendrop`)
+- **Фаза:** 8
+- **Исполнитель:** Малик (Antigravity Agent)
+- **Период:** 2026-11-27 19:33 → 2026-11-27 19:36
+- **Созданные файлы (в `C:\Users\user\Desktop\backendofgoldendrop`):**
+  - `src/utils/dropStream.js` — менеджер SSE-клиентов, рассылка `event: drop` и подсчёт активных подключений
+  - `src/middleware/rateLimit.js` — in-memory fixed-window rate limiter с `X-RateLimit-*` и `429 RATE_LIMIT_EXCEEDED`
+  - `src/routes/promo.routes.js` — `POST /api/promo/redeem`
+  - `tests/api.test.js` — 7 интеграционных тестов на `node:test`
+- **Обновлённые файлы:**
+  - `src/db/database.js` — таблицы `promo_codes`, `promo_redemptions`, безопасная миграция `users.last_daily_bonus_at`
+  - `src/db/seed.js` — сид тестовых промокодов (`WELCOME500`, `GOLDENDROP`, `CS2LAUNCH`)
+  - `src/utils/cs2.js` — вынесен `rollSkinAttributes`, добавлен `NEXT_RARITY`
+  - `src/routes/inventory.routes.js` — `POST /api/inventory/:id/sell` (Quick Sell 85%) и `POST /api/inventory/trade-up` (обмен 10 скинов)
+  - `src/routes/drops.routes.js` — `GET /api/drops/stream` (SSE) и реальный `onlineUsers` в `GET /api/stats`
+  - `src/routes/cases.routes.js` — рассылка дропов в SSE и rate limiting на открытие кейсов
+  - `src/routes/user.routes.js` — `POST /api/user/daily-bonus` (раз в 24ч) и rate limiting на `/deposit`
+  - `src/routes/auth.routes.js` — rate limiting на `/login` и `/register`
+  - `src/server.js` — экспорт `createApp()`, подключение `/api/promo`
+  - `package.json` — скрипт `"test": "node --test tests/*.test.js"`
+  - `API.md` — документация новых эндпоинтов и кодов ошибок
+- **Тестирование:** `node --test tests/*.test.js` — 7/7 тестов пройдено (0 ошибок).
+
+---
 
 ### ✅ TASK-201, TASK-202, TASK-203: Фаза 2 (Авторизация) + Полный редизайн по SOUL.md
 - **Фаза:** 2
