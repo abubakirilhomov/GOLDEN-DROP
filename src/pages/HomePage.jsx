@@ -157,6 +157,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="flex flex-col gap-4">
+        <div className="flex items-center justify-between"><h2 className="font-heading text-2xl text-[#E8EAEE]">Лучшие дропы недели</h2><span className="text-xs text-[#8C93A1]">Демонстрационная подборка</span></div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{[...LIVE_DROPS].sort((a, b) => b.price - a.price).slice(0, 3).map((drop) => <article key={`best-${drop.id}`} className="flex items-center gap-3 rounded-lg border border-[#2D323D] bg-[#1B1E25] p-3"><img src={drop.image} alt={drop.skin} loading="lazy" className="h-16 w-20 rounded bg-[#232731] object-contain p-2" /><div className="min-w-0"><p className="truncate text-sm font-medium text-[#E8EAEE]">{drop.skin}</p><p className="text-xs text-[#8C93A1]">{drop.user}</p><PriceTag price={drop.price} size="sm" /></div></article>)}</div>
+      </section>
+
     </div>
   );
 }

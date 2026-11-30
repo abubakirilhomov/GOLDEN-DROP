@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useBalanceStore } from '../../store/useBalanceStore';
-import PriceTag from '../ui/PriceTag';
-import { FiBox, FiShoppingBag, FiBriefcase, FiUser, FiPlus, FiLogOut } from 'react-icons/fi';
+import BalanceDisplay from '../wallet/BalanceDisplay';
+import { FiBriefcase, FiUser, FiLogOut, FiMenu, FiX } from 'react-icons/fi';
 
 export default function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, isAuthenticated, logout } = useAuthStore();
   const { balance } = useBalanceStore();
 
@@ -22,14 +23,18 @@ export default function Header() {
     <header className="sticky top-0 z-40 w-full border-b border-[#2D323D] bg-[#1B1E25]">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Логотип */}
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <div className="w-8 h-8 rounded-[4px] bg-[#E8A33D] flex items-center justify-center flex-shrink-0">
             <span className="font-heading text-lg font-bold text-[#13151A] tracking-wider">GD</span>
           </div>
-          <span className="font-heading text-2xl font-bold tracking-wider text-[#E8EAEE] uppercase">
+          <span className="font-heading text-lg font-bold tracking-wider text-[#E8EAEE] uppercase sm:text-2xl">
             GOLDEN<span className="text-[#E8A33D]">-DROP</span>
           </span>
         </Link>
+
+        <button type="button" aria-label={mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)} className="min-h-11 min-w-11 rounded border border-[#2D323D] text-[#E8EAEE] md:hidden">
+          {mobileMenuOpen ? <FiX className="mx-auto" /> : <FiMenu className="mx-auto" />}
+        </button>
 
         {/* Навигация десктоп */}
         <nav className="hidden md:flex items-center gap-2">
@@ -48,22 +53,8 @@ export default function Header() {
         <div className="flex items-center gap-3">
           {isAuthenticated ? (
             <>
-              {/* Плашка баланса */}
-              <div className="flex items-center bg-[#13151A] border border-[#2D323D] rounded-[4px] pl-3 pr-1 py-1 gap-2.5">
-                <div className="flex flex-col items-end">
-                  <span className="text-[10px] text-[#8C93A1] uppercase tracking-wider leading-none">
-                    Баланс
-                  </span>
-                  <PriceTag price={currentBalance} size="sm" />
-                </div>
-                <Link
-                  to="/deposit"
-                  title="Пополнить баланс"
-                  className="w-8 h-8 rounded-[4px] bg-[#E8A33D] hover:bg-[#D49232] text-[#13151A] flex items-center justify-center transition-colors"
-                >
-                  <FiPlus className="text-base font-bold" />
-                </Link>
-              </div>
+              {/* Плашка баланса с анимацией */}
+              <BalanceDisplay balance={currentBalance} />
 
               {/* Дропдаун профиля */}
               <div className="dropdown dropdown-end">
@@ -124,6 +115,9 @@ export default function Header() {
           )}
         </div>
       </div>
+      {mobileMenuOpen && <nav aria-label="Мобильная навигация" className="absolute left-0 right-0 top-full flex flex-col border-b border-[#2D323D] bg-[#1B1E25] p-3 shadow-xl md:hidden">
+        {[['/cases', 'Кейсы'], ['/market', 'Маркет'], ['/inventory', 'Инвентарь']].map(([to, label]) => <NavLink key={to} to={to} onClick={() => setMobileMenuOpen(false)} className={({ isActive }) => `min-h-11 rounded px-3 py-3 text-sm ${isActive ? 'bg-[#232731] text-[#E8A33D]' : 'text-[#E8EAEE]'}`}>{label}</NavLink>)}
+      </nav>}
     </header>
   );
 }

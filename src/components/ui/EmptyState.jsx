@@ -5,8 +5,10 @@ export default function EmptyState({
   icon,
   title,
   description,
+  text,
   actionText,
   onAction,
+  action,
   className = '',
 }) {
   return (
@@ -17,14 +19,14 @@ export default function EmptyState({
       <h3 className="font-heading text-xl text-[#E8EAEE] tracking-wide mb-1">
         {title}
       </h3>
-      {description && (
+      {(description || text) && (
         <p className="text-xs text-[#8C93A1] max-w-sm mb-4 leading-relaxed">
-          {description}
+          {description || text}
         </p>
       )}
-      {actionText && onAction && (
-        <Button size="sm" variant="primary" onClick={onAction}>
-          {actionText}
+      {(actionText && onAction || action?.label && action?.onClick) && (
+        <Button size="sm" variant="primary" onClick={onAction || action.onClick}>
+          {actionText || action.label}
         </Button>
       )}
     </div>

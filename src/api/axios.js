@@ -21,13 +21,48 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor: централизованная обработка 401
+let refreshPromise = null;
+
+// Response interceptor: обновление access-токена через /auth/refresh при 401
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem('token');
+    const originalRequest = error.config;
+    const status = error.response?.status;
+    const isAuthEndpoint =
+      originalRequest?.url?.includes('/auth/login') ||
+      originalRequest?.url?.includes('/auth/register') ||
+      originalRequest?.url?.includes('/auth/refresh');
+
+    if (status === 401 && !originalRequest?._retry && !isAuthEndpoint) {
+      const refreshToken = localStorage.getItem('refreshToken');
+      if (refreshToken) {
+        originalRequest._retry = true;
+        try {
+          if (!refreshPromise) {
+            refreshPromise = axios
+              .post(`${API_URL}/auth/refresh`, { refreshToken })
+              .finally(() => {
+                refreshPromise = null;
+              });
+          }
+          const res = await refreshPromise;
+          const { token: newToken, refreshToken: newRefresh } = res.data;
+          if (newToken) {
+            localStorage.setItem('token', newToken);
+            if (newRefresh) localStorage.setItem('refreshToken', newRefresh);
+            originalRequest.headers.Authorization = `Bearer ${newToken}`;
+            return api(originalRequest);
+          }
+        } catch {
+          localStorage.removeItem('token');
+          localStorage.removeItem('refreshToken');
+        }
+      } else {
+        localStorage.removeItem('token');
+      }
     }
+
     return Promise.reject(error);
   }
 );
