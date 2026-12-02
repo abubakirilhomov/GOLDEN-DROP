@@ -1,100 +1,35 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import PriceTag from '../components/ui/PriceTag';
-import Button from '../components/ui/Button';
-import RarityStrip from '../components/ui/RarityStrip';
-import { FiPackage } from 'react-icons/fi';
+import { useMemo, useState } from 'react';
 import casesData from '../mocks/cases.json';
+import CaseCard from '../components/case/CaseCard';
+import EmptyState from '../components/ui/EmptyState';
+import { FiPackage } from 'react-icons/fi';
 
 const FILTERS = [
   { id: 'all', label: 'Все' },
-  { id: 'standard', label: 'Стандарт' },
-  { id: 'premium', label: 'Премиум' },
-  { id: 'special', label: 'Особые' },
+  { id: 'cheap', label: 'До 500' },
+  { id: 'mid', label: '500–1000' },
+  { id: 'expensive', label: 'От 1000' },
 ];
 
 export default function CasesPage() {
-  const [activeFilter, setActiveFilter] = useState('all');
-
-  const filtered =
-    activeFilter === 'all'
-      ? casesData
-      : casesData.filter((c) => c.category === activeFilter);
+  const [filter, setFilter] = useState('all');
+  const filtered = useMemo(() => casesData.filter((item) => {
+    if (filter === 'cheap') return item.price < 500;
+    if (filter === 'mid') return item.price >= 500 && item.price < 1000;
+    if (filter === 'expensive') return item.price >= 1000;
+    return true;
+  }), [filter]);
 
   return (
-    <div className="flex flex-col gap-6">
-
-      {/* Header */}
-      <div className="flex flex-col gap-1 pb-4 border-b border-[#2D323D]">
-        <h1 className="font-heading text-3xl text-[#E8EAEE]">Каталог кейсов</h1>
-        <p className="text-sm text-[#8C93A1]">Выбери кейс и испытай удачу</p>
+    <main className="flex flex-col gap-6">
+      <header className="border-b border-[#2D323D] pb-4">
+        <h1 className="font-heading text-3xl text-[#E8EAEE]">Кейсы</h1>
+        <p className="mt-1 text-sm text-[#8C93A1]">Выберите кейс и посмотрите, какие скины могут выпасть</p>
+      </header>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Фильтр цены">
+        {FILTERS.map((option) => <button key={option.id} type="button" onClick={() => setFilter(option.id)} aria-pressed={filter === option.id} className={`min-h-10 rounded px-4 text-sm ${filter === option.id ? 'bg-[#E8A33D] font-semibold text-[#13151A]' : 'border border-[#2D323D] bg-[#1B1E25] text-[#8C93A1] hover:text-[#E8EAEE]'}`}>{option.label}</button>)}
       </div>
-
-      {/* Filters */}
-      <div className="flex gap-2 flex-wrap">
-        {FILTERS.map((f) => (
-          <button
-            key={f.id}
-            onClick={() => setActiveFilter(f.id)}
-            className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
-              activeFilter === f.id
-                ? 'bg-[#E8A33D] text-[#13151A]'
-                : 'bg-[#1B1E25] border border-[#2D323D] text-[#8C93A1] hover:text-[#E8EAEE] hover:border-[#8C93A1]'
-            }`}
-          >
-            {f.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Cases grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {filtered.map((cs) => (
-          <div
-            key={cs.id}
-            className="bg-[#1B1E25] border border-[#2D323D] rounded-lg overflow-hidden flex flex-col"
-          >
-            {/* Image */}
-            <div className="h-36 bg-[#232731] flex items-center justify-center relative p-3">
-              <img
-                src={cs.image}
-                alt={cs.name}
-                loading="lazy"
-                className="h-28 w-auto object-contain"
-              />
-              {/* Badges */}
-              <div className="absolute top-2 left-2 flex gap-1">
-                {cs.isNew && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#3FB67A]/20 text-[#3FB67A] font-medium">
-                    Новинка
-                  </span>
-                )}
-                {cs.isHot && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#E8A33D]/20 text-[#E8A33D] font-medium">
-                    Хит
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Info */}
-            <div className="p-3 flex flex-col gap-2 flex-1">
-              <p className="text-sm font-medium text-[#E8EAEE] leading-tight line-clamp-2">
-                {cs.name}
-              </p>
-              <PriceTag price={cs.price} size="sm" />
-              <Link to={`/cases/${cs.id}`} className="mt-auto">
-                <Button variant="primary" size="sm" className="w-full">
-                  Открыть кейс
-                </Button>
-              </Link>
-            </div>
-
-            {/* Rarity strip */}
-            <RarityStrip contents={cs.contents} />
-          </div>
-        ))}
-      </div>
-    </div>
+      {filtered.length ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{filtered.map((item) => <CaseCard key={item.id} caseData={item} />)}</div> : <EmptyState icon={<FiPackage size={44} />} title="Кейсы не найдены" text="Попробуйте выбрать другую категорию." />}
+    </main>
   );
 }

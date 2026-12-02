@@ -1,16 +1,18 @@
 import { createBrowserRouter } from 'react-router-dom';
+import { lazy } from 'react';
 import Layout from './components/layout/Layout';
 import AuthGuard from './components/auth/AuthGuard';
-import HomePage from './pages/HomePage';
-import CasesPage from './pages/CasesPage';
-import CaseOpenPage from './pages/CaseOpenPage';
-import MarketPage from './pages/MarketPage';
-import InventoryPage from './pages/InventoryPage';
-import ProfilePage from './pages/ProfilePage';
-import DepositPage from './pages/DepositPage';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import NotFoundPage from './pages/NotFoundPage';
+
+const HomePage = lazy(() => import('./pages/HomePage'));
+const CasesPage = lazy(() => import('./pages/CasesPage'));
+const CaseOpenPage = lazy(() => import('./pages/CaseOpenPage'));
+const MarketPage = lazy(() => import('./pages/MarketPage'));
+const InventoryPage = lazy(() => import('./pages/InventoryPage'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage'));
+const DepositPage = lazy(() => import('./pages/DepositPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 export const routes = [
   {

@@ -1,6 +1,6 @@
 # ✅ Завершённые задачи (Done Log)
 
-> **Последнее обновление:** 2026-11-30 19:37
+> **Последнее обновление:** 2026-12-02 18:53
 >
 > Этот файл — лог всех завершённых задач. Агенты записывают сюда задачи после завершения,
 > перенося их из `task.md`. Формат записи описан в `rules.md`.
@@ -11,21 +11,51 @@
 
 | Метрика | Значение |
 |---|---|
-| Всего завершено | 25 |
+| Всего завершено | 47 |
 | Фаза 1 | 9 / 9 |
 | Фаза 2 | 3 / 4 |
-| Фаза 3 | 0 / 5 |
-| Фаза 4 | 0 / 3 |
-| Фаза 5 | 0 / 4 |
-| Фаза 6 | 0 / 3 |
-| Фаза 7 | 0 / 3 |
+| Фаза 3 | 5 / 5 |
+| Фаза 4 | 3 / 3 |
+| Фаза 5 | 4 / 4 |
+| Фаза 6 | 3 / 3 |
+| Фаза 7 | 3 / 3 |
 | Фаза 8 (Бэкенд) | 5 / 5 |
 | Фаза 9 (Бэкенд v2) | 4 / 4 |
 | Фаза 10 (Бэкенд v3) | 4 / 4 |
+| Фаза 11 (Бэкенд v4) | 4 / 4 |
 
 ---
 
 ## Завершённые задачи
+
+### ✅ TASK-814 .. TASK-817: Фаза 11 (Бэкенд v4 `backend-of-goldendrop`)
+- **Фаза:** 11
+- **Исполнитель:** Малик (с AI-агентом)
+- **Период:** 2026-11-30 → 2026-12-02 (`d318fbc`)
+- **Созданные файлы:**
+  - `src/routes/achievements.routes.js` — `GET /api/achievements`, `POST /api/achievements/:id/claim`
+  - `src/routes/referrals.routes.js` — `GET /api/referrals` (+ `referralCode` в регистрации)
+  - `src/routes/fairness.routes.js` — `GET /api/fairness`, `PUT /api/fairness/client-seed`, `POST /api/fairness/verify`
+- **Изменённые файлы:**
+  - `src/routes/auth.routes.js` — JWT refresh rotation + `POST /api/auth/logout`
+  - `src/db/database.js`, `src/db/seed.js`, `src/config/openapi.js`, `src/server.js`, `API.md`, `tests/api.test.js`
+- **Тестирование:** `npm test` — 15/15 тестов пройдено (0 ошибок).
+
+---
+
+### ✅ TASK-301 .. TASK-305, TASK-401 .. TASK-403, TASK-501 .. TASK-504, TASK-601 .. TASK-603, TASK-701 .. TASK-703: Фазы 3–7 (Фронтенд)
+- **Фазы:** 3, 4, 5, 6, 7
+- **Исполнитель:** Диёр (с AI-агентом)
+- **Период:** 2026-11-30 (`777f527`)
+- **Ключевые созданные/обновлённые файлы:**
+  - **Фаза 3 (Кейсы и рулетка):** `CaseCard.jsx`, `CaseContents.jsx`, `CaseRoulette.jsx`, `CaseOpenResult.jsx`, `RarityGlow.jsx`, `useCaseOpen.js`, `useSound.js`, `cases.api.js`, `CasesPage.jsx`, `CaseOpenPage.jsx`
+  - **Фаза 4 (Инвентарь):** `InventoryFilters.jsx`, `InventoryGrid.jsx`, `InventoryItem.jsx`, `SkinDetails.jsx`, `SkinFloat.jsx`, `InventoryPage.jsx`
+  - **Фаза 5 (Маркетплейс):** `MarketGrid.jsx`, `MarketSkinCard.jsx`, `BuyModal.jsx`, `SellModal.jsx`, `PriceHistory.jsx`, `market.api.js`, `MarketPage.jsx`
+  - **Фаза 6 (Кошелёк):** `BalanceDisplay.jsx`, `DepositModal.jsx`, `TransactionHistory.jsx`, `useBalance.js`, `user.api.js`, `DepositPage.jsx`, `transactions.json`
+  - **Фаза 7 (Полировка):** `ErrorBoundary.jsx`, `HomePage.jsx`, `Header.jsx`, `Layout.jsx`, `Router.jsx`, `App.jsx`, `main.jsx` (lazy loading, SEO, адаптивность)
+- **Что сделано:** Реализованы все UI-экраны, 60fps рулетка со звуками и конфетти, оптимистичные покупки/продажи, анимация баланса, фильтры и адаптивная вёрстка (с mock fallback до подключения реального API).
+
+---
 
 ### ✅ TASK-810 .. TASK-813: Фаза 10 (Бэкенд v3 `backend-of-goldendrop`)
 - **Фаза:** 10

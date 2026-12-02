@@ -1,28 +1,26 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { authApi } from '../api/auth.api';
-import { DEFAULT_AVATAR } from '../utils/constants';
+import { useBalanceStore } from './useBalanceStore';
 
 export const useAuthStore = create(
   persist(
     (set, get) => ({
-      user: {
-        id: 'usr_default',
-        username: 'CS2_Player',
-        email: 'player@cs2cases.io',
-        avatar: DEFAULT_AVATAR,
-        balance: 15450,
-      },
-      token: 'mock-jwt-token-sample',
-      isAuthenticated: true,
+      user: null,
+      token: null,
+      refreshToken: null,
+      isAuthenticated: false,
       isLoading: false,
 
       login: async (credentials, maybeToken) => {
-        // Direct invocation with user object and token (legacy/manual mock support)
+        // Direct invocation with user object and token
         if (typeof credentials === 'object' && credentials !== null && (maybeToken || credentials.id)) {
           const user = credentials;
           const token = maybeToken || 'mock-jwt-token';
           localStorage.setItem('token', token);
+          if (typeof user.balance === 'number') {
+            useBalanceStore.getState().setBalance(user.balance);
+          }
           set({ user, token, isAuthenticated: true, isLoading: false });
           return { success: true, user };
         }
@@ -31,15 +29,25 @@ export const useAuthStore = create(
         set({ isLoading: true });
         try {
           const res = await authApi.login(credentials);
-          const { user, token } = res.data;
+          const { user, token, refreshToken } = res.data;
           localStorage.setItem('token', token);
-          set({ user, token, isAuthenticated: true, isLoading: false });
+          if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+          if (typeof user?.balance === 'number') {
+            useBalanceStore.getState().setBalance(user.balance);
+          }
+          set({
+            user,
+            token,
+            refreshToken: refreshToken || null,
+            isAuthenticated: true,
+            isLoading: false,
+          });
           return { success: true, user };
         } catch (error) {
           set({ isLoading: false });
           return {
             success: false,
-            error: error.response?.data?.message || 'Ошибка входа в систему',
+            error: error.response?.data?.message || error.message || 'Ошибка входа в систему',
           };
         }
       },
@@ -48,22 +56,39 @@ export const useAuthStore = create(
         set({ isLoading: true });
         try {
           const res = await authApi.register(userData);
-          const { user, token } = res.data;
+          const { user, token, refreshToken } = res.data;
           localStorage.setItem('token', token);
-          set({ user, token, isAuthenticated: true, isLoading: false });
+          if (refreshToken) localStorage.setItem('refreshToken', refreshToken);
+          if (typeof user?.balance === 'number') {
+            useBalanceStore.getState().setBalance(user.balance);
+          }
+          set({
+            user,
+            token,
+            refreshToken: refreshToken || null,
+            isAuthenticated: true,
+            isLoading: false,
+          });
           return { success: true, user };
         } catch (error) {
           set({ isLoading: false });
           return {
             success: false,
-            error: error.response?.data?.message || 'Ошибка регистрации',
+            error: error.response?.data?.message || error.message || 'Ошибка регистрации',
           };
         }
       },
 
       logout: () => {
         localStorage.removeItem('token');
-        set({ user: null, token: null, isAuthenticated: false, isLoading: false });
+        localStorage.removeItem('refreshToken');
+        set({
+          user: null,
+          token: null,
+          refreshToken: null,
+          isAuthenticated: false,
+          isLoading: false,
+        });
       },
 
       updateBalance: (newBalance) =>
@@ -75,7 +100,10 @@ export const useAuthStore = create(
         try {
           const { data } = await authApi.getMe();
           if (data?.user) {
-            set({ user: data.user });
+            if (typeof data.user.balance === 'number') {
+              useBalanceStore.getState().setBalance(data.user.balance);
+            }
+            set({ user: data.user, isAuthenticated: true });
           }
         } catch {
           get().logout();
@@ -87,6 +115,7 @@ export const useAuthStore = create(
       partialize: (state) => ({
         user: state.user,
         token: state.token,
+        refreshToken: state.refreshToken,
         isAuthenticated: state.isAuthenticated,
       }),
     }

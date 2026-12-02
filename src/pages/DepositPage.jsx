@@ -5,6 +5,7 @@ import Button from '../components/ui/Button';
 import PriceTag from '../components/ui/PriceTag';
 import toast from 'react-hot-toast';
 import { FiCreditCard, FiSmartphone, FiDollarSign } from 'react-icons/fi';
+import { userApi } from '../api/user.api';
 
 const PRESET_AMOUNTS = [100, 500, 1000, 5000];
 const PAYMENT_METHODS = [
@@ -15,7 +16,7 @@ const PAYMENT_METHODS = [
 
 export default function DepositPage() {
   const { user, updateBalance } = useAuthStore();
-  const { balance, addBalance } = useBalanceStore();
+  const { balance, setBalance } = useBalanceStore();
 
   const [selectedAmount, setSelectedAmount] = useState(1000);
   const [customAmount, setCustomAmount] = useState('');
@@ -35,20 +36,25 @@ export default function DepositPage() {
     setCustomAmount(val);
   };
 
-  const handleDeposit = () => {
-    if (!amountToDeposit || amountToDeposit <= 0) {
+  const handleDeposit = async () => {
+    if (!Number.isSafeInteger(amountToDeposit) || amountToDeposit <= 0 || amountToDeposit > 1000000) {
       toast.error('Введите корректную сумму пополнения');
       return;
     }
 
     setIsProcessing(true);
-    setTimeout(() => {
-      addBalance(amountToDeposit);
-      const newBal = currentBalance + amountToDeposit;
+    try {
+      await userApi.deposit(amountToDeposit, paymentMethod);
+      const newBal = currentBalance + Number(amountToDeposit);
+      setBalance(newBal);
       updateBalance(newBal);
-      setIsProcessing(false);
+      const transactions = JSON.parse(localStorage.getItem('golden-drop-transactions') || '[]');
+      transactions.unshift({ id: `txn-${Date.now()}`, type: 'deposit', amount: Number(amountToDeposit), balanceAfter: newBal, description: `Пополнение (${paymentMethod})`, createdAt: new Date().toISOString() });
+      localStorage.setItem('golden-drop-transactions', JSON.stringify(transactions));
       toast.success(`Баланс пополнен на ${amountToDeposit} монет`);
-    }, 400);
+    } catch (error) {
+      toast.error(error.message || 'Не удалось выполнить пополнение');
+    } finally { setIsProcessing(false); }
   };
 
   return (
@@ -67,7 +73,7 @@ export default function DepositPage() {
         <label className="text-xs text-[#8C93A1] uppercase tracking-wider">
           Быстрый выбор
         </label>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {PRESET_AMOUNTS.map((amt) => {
             const isSelected = !customAmount && selectedAmount === amt;
             return (
@@ -110,7 +116,7 @@ export default function DepositPage() {
         <label className="text-xs text-[#8C93A1] uppercase tracking-wider">
           Способ оплаты
         </label>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {PAYMENT_METHODS.map((method) => {
             const Icon = method.icon;
             const isSelected = paymentMethod === method.id;

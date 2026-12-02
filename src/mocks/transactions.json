@@ -1,0 +1,7 @@
+[
+  { "id": "txn-001", "type": "deposit", "amount": 1000, "balanceAfter": 15450, "description": "Пополнение баланса", "createdAt": "2026-11-18T14:30:00Z" },
+  { "id": "txn-002", "type": "case_open", "amount": -499, "balanceAfter": 14450, "description": "Открытие Gamma Case", "createdAt": "2026-11-18T14:35:00Z" },
+  { "id": "txn-003", "type": "market_buy", "amount": -1200, "balanceAfter": 13951, "description": "Покупка AK-47 | Vulcan", "createdAt": "2026-11-19T09:20:00Z" },
+  { "id": "txn-004", "type": "market_sell", "amount": 1140, "balanceAfter": 15091, "description": "Продажа M4A1-S | Cyrex", "createdAt": "2026-11-20T10:15:00Z" },
+  { "id": "txn-005", "type": "case_drop", "amount": 0, "balanceAfter": 15091, "description": "Дроп: AWP | Hyper Beast", "createdAt": "2026-11-20T10:20:00Z" }
+]

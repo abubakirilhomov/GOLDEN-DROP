@@ -1,11 +1,16 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuthStore } from '../store/useAuthStore';
 import PriceTag from '../components/ui/PriceTag';
 import Button from '../components/ui/Button';
 import { FiUser, FiPackage, FiTrendingUp, FiLogOut } from 'react-icons/fi';
+import TransactionHistory from '../components/wallet/TransactionHistory';
+import { userApi } from '../api/user.api';
 
 export default function ProfilePage() {
   const { user, logout } = useAuthStore();
+  const [transactions, setTransactions] = useState([]);
+
+  useEffect(() => { userApi.getTransactions().then(setTransactions); }, []);
 
   const stats = [
     { label: 'Кейсов открыто', value: user?.stats?.casesOpened ?? 142, icon: FiPackage },
@@ -69,6 +74,8 @@ export default function ProfilePage() {
           </div>
         </div>
       )}
+
+      <TransactionHistory transactions={transactions} />
 
       {/* Logout */}
       <div className="pt-2">

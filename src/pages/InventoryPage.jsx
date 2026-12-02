@@ -1,170 +1,79 @@
-import React, { useState } from 'react';
-import Badge from '../components/ui/Badge';
-import PriceTag from '../components/ui/PriceTag';
-import WearBar from '../components/ui/WearBar';
+import { useEffect, useMemo, useState } from 'react';
+import { FiBriefcase } from 'react-icons/fi';
+import toast from 'react-hot-toast';
+import inventoryMock from '../mocks/inventory.json';
 import EmptyState from '../components/ui/EmptyState';
-import Button from '../components/ui/Button';
-import { FiBriefcase, FiShoppingBag } from 'react-icons/fi';
-import inventoryData from '../mocks/inventory.json';
-import { Link } from 'react-router-dom';
-import { formatPrice } from '../utils/formatPrice';
+import PriceTag from '../components/ui/PriceTag';
+import InventoryFilters from '../components/inventory/InventoryFilters';
+import InventoryGrid from '../components/inventory/InventoryGrid';
+import SkinDetails from '../components/skin/SkinDetails';
+import SellModal from '../components/market/SellModal';
+import { marketApi } from '../api/market.api';
+import { useInventoryStore } from '../store/useInventoryStore';
 
-const RARITY_FILTERS = [
-  { id: '', label: 'Все' },
-  { id: 'CONSUMER', label: 'Ширпотреб' },
-  { id: 'INDUSTRIAL', label: 'Промышленное' },
-  { id: 'MILSPEC', label: 'Армейское' },
-  { id: 'RESTRICTED', label: 'Запрещённое' },
-  { id: 'CLASSIFIED', label: 'Засекреченное' },
-  { id: 'COVERT', label: 'Тайное' },
-  { id: 'GOLD', label: 'Редкое' },
-];
-
-const CONDITION_FILTERS = [
-  { id: '', label: 'Любое' },
-  { id: 'FN', label: 'FN' },
-  { id: 'MW', label: 'MW' },
-  { id: 'FT', label: 'FT' },
-  { id: 'WW', label: 'WW' },
-  { id: 'BS', label: 'BS' },
-];
+const PAGE_SIZE = 10;
+const RARITY_ORDER = ['CONSUMER', 'INDUSTRIAL', 'MILSPEC', 'RESTRICTED', 'CLASSIFIED', 'COVERT', 'GOLD'];
+const EMPTY_FILTERS = { search: '', weapon: '', rarity: '', condition: '', maxPrice: 0, statTrak: 'all', sort: 'date' };
 
 export default function InventoryPage() {
-  const [rarityFilter, setRarityFilter] = useState('');
-  const [conditionFilter, setConditionFilter] = useState('');
+  const { items: storedItems, setItems } = useInventoryStore();
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState(null);
+  const [sellItem, setSellItem] = useState(null);
+  const [selling, setSelling] = useState(false);
+  const [listedIds, setListedIds] = useState([]);
 
-  let items = [...inventoryData];
-  if (rarityFilter) items = items.filter((i) => i.skin.rarity === rarityFilter);
-  if (conditionFilter) items = items.filter((i) => i.condition === conditionFilter);
+  useEffect(() => { if (storedItems.length === 0) setItems(inventoryMock, inventoryMock.length); }, [storedItems.length, setItems]);
+  useEffect(() => { const timer = setTimeout(() => setDebouncedSearch(filters.search.trim().toLowerCase()), 300); return () => clearTimeout(timer); }, [filters.search]);
 
-  const totalValue = items.reduce((sum, i) => sum + i.price, 0);
+  const items = useMemo(() => storedItems.map((item) => listedIds.includes(item.id) ? { ...item, isListed: true } : item), [storedItems, listedIds]);
+  const maxPrice = Math.max(0, ...items.map((item) => Number(item.price) || 0));
+  useEffect(() => { if (!filters.maxPrice && maxPrice) setFilters((current) => ({ ...current, maxPrice })); }, [filters.maxPrice, maxPrice]);
+  const filtered = useMemo(() => {
+    const result = items.filter((item) => {
+      const name = item.skin?.name?.toLowerCase() || '';
+      return (!debouncedSearch || name.includes(debouncedSearch))
+        && (!filters.weapon || item.skin?.weapon === filters.weapon)
+        && (!filters.rarity || item.skin?.rarity === filters.rarity)
+        && (!filters.condition || item.condition === filters.condition)
+        && Number(item.price) <= (filters.maxPrice || maxPrice)
+        && (filters.statTrak === 'all' || Boolean(item.statTrak) === (filters.statTrak === 'yes'));
+    });
+    const rarityIndex = (item) => RARITY_ORDER.indexOf(item.skin?.rarity);
+    result.sort((a, b) => filters.sort === 'price-asc' ? a.price - b.price
+      : filters.sort === 'price-desc' ? b.price - a.price
+        : filters.sort === 'rarity' ? rarityIndex(b) - rarityIndex(a)
+          : filters.sort === 'name' ? a.skin.name.localeCompare(b.skin.name, 'ru')
+            : new Date(b.obtainedAt || 0) - new Date(a.obtainedAt || 0));
+    return result;
+  }, [items, debouncedSearch, filters, maxPrice]);
 
-  return (
-    <div className="flex flex-col gap-6">
+  useEffect(() => setPage(1), [debouncedSearch, filters.weapon, filters.rarity, filters.condition, filters.maxPrice, filters.statTrak, filters.sort]);
+  const totalValue = items.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const visibleItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const weapons = [...new Set(items.map((item) => item.skin?.weapon).filter(Boolean))].sort();
 
-      {/* Header */}
-      <div className="flex flex-col gap-1 pb-4 border-b border-[#2D323D]">
-        <h1 className="font-heading text-3xl text-[#E8EAEE]">Инвентарь</h1>
-        <p className="text-sm text-[#8C93A1]">Скины, полученные из кейсов или купленные на маркете</p>
-      </div>
+  const handleSell = async (item, price) => {
+    setSelling(true);
+    try {
+      await marketApi.sell({ inventoryItemId: item.id, price });
+      setListedIds((current) => [...new Set([...current, item.id])]);
+      setSellItem(null);
+      setSelected(null);
+      toast.success(`${item.skin.name} выставлен на продажу`);
+    } catch (error) { toast.error(error.message || 'Не удалось выставить скин'); }
+    finally { setSelling(false); }
+  };
 
-      {/* Stats */}
-      <div className="flex gap-6">
-        <div className="flex flex-col gap-0.5">
-          <span className="text-xs text-[#8C93A1]">Предметов</span>
-          <span className="font-heading text-xl text-[#E8EAEE] tabular-nums">{items.length}</span>
-        </div>
-        <div className="w-px bg-[#2D323D]" />
-        <div className="flex flex-col gap-0.5">
-          <span className="text-xs text-[#8C93A1]">Оценочная стоимость</span>
-          <PriceTag price={totalValue} size="lg" />
-        </div>
-      </div>
-
-      {/* Filters */}
-      <div className="flex flex-wrap gap-3">
-        <select
-          value={rarityFilter}
-          onChange={(e) => setRarityFilter(e.target.value)}
-          className="px-3 py-2 rounded bg-[#1B1E25] border border-[#2D323D] text-sm text-[#E8EAEE] outline-none focus:border-[#E8A33D] transition-colors"
-        >
-          {RARITY_FILTERS.map((r) => (
-            <option key={r.id} value={r.id}>{r.label}</option>
-          ))}
-        </select>
-
-        <select
-          value={conditionFilter}
-          onChange={(e) => setConditionFilter(e.target.value)}
-          className="px-3 py-2 rounded bg-[#1B1E25] border border-[#2D323D] text-sm text-[#E8EAEE] outline-none focus:border-[#E8A33D] transition-colors"
-        >
-          {CONDITION_FILTERS.map((c) => (
-            <option key={c.id} value={c.id}>{c.label}</option>
-          ))}
-        </select>
-      </div>
-
-      {/* Items grid */}
-      {items.length === 0 ? (
-        <EmptyState
-          icon={<FiBriefcase size={48} />}
-          title="Инвентарь пуст"
-          text="Открывайте кейсы, чтобы получить скины."
-          action={{ label: 'Перейти к кейсам', onClick: () => {} }}
-        />
-      ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-          {items.map((item) => (
-            <div
-              key={item.id}
-              className="bg-[#1B1E25] border border-[#2D323D] rounded-lg overflow-hidden flex flex-col"
-              style={{ borderBottomColor: item.skin.rarity === 'GOLD' ? '#FFD700' : undefined }}
-            >
-              {/* Image */}
-              <div className="h-28 bg-[#232731] flex items-center justify-center relative p-2">
-                <img
-                  src={item.skin.image}
-                  alt={item.skin.name}
-                  loading="lazy"
-                  className="h-20 w-auto object-contain"
-                />
-                {item.skin.statTrak && (
-                  <span className="absolute top-2 left-2 text-[9px] px-1 py-0.5 bg-[#E8A33D]/20 text-[#E8A33D] rounded font-medium">
-                    ST™
-                  </span>
-                )}
-                {item.isListed && (
-                  <span className="absolute top-2 right-2 text-[9px] px-1 py-0.5 bg-[#3FB67A]/20 text-[#3FB67A] rounded font-medium">
-                    На продаже
-                  </span>
-                )}
-              </div>
-
-              {/* Info */}
-              <div className="p-3 flex flex-col gap-2 flex-1">
-                <div>
-                  <p className="text-xs font-medium text-[#E8EAEE] leading-tight line-clamp-2">
-                    {item.skin.name}
-                  </p>
-                  <Badge rarity={item.skin.rarity} className="mt-1" />
-                </div>
-
-                <div className="mt-auto flex flex-col gap-1.5">
-                  <WearBar floatValue={item.float} />
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-[#8C93A1]">{item.conditionFull}</span>
-                    <PriceTag price={item.price} size="xs" />
-                  </div>
-                </div>
-
-                {!item.isListed && (
-                  <Button variant="outline" size="sm" className="w-full text-xs">
-                    <FiShoppingBag size={12} />
-                    Выставить
-                  </Button>
-                )}
-              </div>
-
-              {/* Rarity bottom line */}
-              <div
-                className="h-0.5"
-                style={{
-                  backgroundColor:
-                    {
-                      CONSUMER: '#B0C3D9',
-                      INDUSTRIAL: '#5E98D9',
-                      MILSPEC: '#4B69FF',
-                      RESTRICTED: '#8847FF',
-                      CLASSIFIED: '#D32CE6',
-                      COVERT: '#EB4B4B',
-                      GOLD: '#FFD700',
-                    }[item.skin.rarity] || '#2D323D',
-                }}
-              />
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+  return <main className="flex flex-col gap-5">
+    <header className="flex flex-col gap-1 border-b border-[#2D323D] pb-4"><h1 className="font-heading text-3xl text-[#E8EAEE]">Инвентарь</h1><p className="text-sm text-[#8C93A1]">Ваши скины и их оценочная стоимость</p></header>
+    <section className="flex flex-wrap items-center gap-6" aria-label="Статистика инвентаря"><div><p className="text-xs text-[#8C93A1]">Предметов</p><p className="font-heading text-xl text-[#E8EAEE]">{items.length}</p></div><div className="hidden h-9 w-px bg-[#2D323D] sm:block" /><div><p className="text-xs text-[#8C93A1]">Общая стоимость</p><PriceTag price={totalValue} size="lg" /></div></section>
+    <InventoryFilters filters={filters} onChange={setFilters} weapons={weapons} maxPrice={maxPrice} />
+    {filtered.length ? <><p className="text-xs text-[#8C93A1]">Показано {visibleItems.length} из {filtered.length}</p><InventoryGrid items={visibleItems} onSelect={setSelected} />{pageCount > 1 && <nav className="flex flex-wrap justify-center gap-2" aria-label="Страницы инвентаря">{Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => <button type="button" key={n} onClick={() => setPage(n)} aria-current={page === n ? 'page' : undefined} className={`min-h-10 min-w-10 rounded border px-3 ${page === n ? 'border-[#E8A33D] bg-[#E8A33D] text-[#13151A]' : 'border-[#2D323D] bg-[#1B1E25] text-[#E8EAEE]'}`}>{n}</button>)}</nav>}</> : <EmptyState icon={<FiBriefcase size={44} />} title={items.length ? 'Ничего не найдено' : 'Инвентарь пуст'} text={items.length ? 'Измените параметры поиска или фильтры.' : 'Открывайте кейсы, чтобы получить скины.'} action={items.length ? undefined : { label: 'Перейти к кейсам', onClick: () => { window.location.href = '/cases'; } }} />}
+    <SkinDetails item={selected} onClose={() => setSelected(null)} onSell={setSellItem} />
+    <SellModal isOpen={Boolean(sellItem)} inventoryItems={items} initialItem={sellItem} loading={selling} onSubmit={handleSell} onClose={() => setSellItem(null)} />
+  </main>;
 }
