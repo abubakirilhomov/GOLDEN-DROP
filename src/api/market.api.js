@@ -1,49 +1,33 @@
 import api from './axios';
-import marketData from '../mocks/market.json';
 
 export const marketApi = {
   getListings: async (params) => {
-    try {
-      const res = await api.get('/market', { params });
-      return res.data?.data ?? res.data;
-    } catch {
-      return marketData;
-    }
+    const res = await api.get('/market', { params });
+    return res.data?.data ?? res.data;
+  },
+
+  getListing: async (id) => {
+    const res = await api.get(`/market/${id}`);
+    return res.data?.data ?? res.data;
   },
 
   buy: async (id) => {
-    try {
-      const res = await api.post(`/market/buy/${id}`);
-      return res.data?.data ?? res.data;
-    } catch (err) {
-      if (err.response && err.response.status >= 400 && err.response.status < 500) {
-        throw new Error(err.response.data?.message || 'Не удалось купить скин');
-      }
-      return { success: true, mock: true };
-    }
+    const res = await api.post(`/market/buy/${id}`);
+    return res.data?.data ?? res.data;
   },
 
   sell: async ({ inventoryItemId, price }) => {
-    try {
-      const res = await api.post('/market/sell', { inventoryItemId, price });
-      return res.data?.data ?? res.data;
-    } catch (err) {
-      if (err.response && err.response.status >= 400 && err.response.status < 500) {
-        throw new Error(err.response.data?.message || 'Не удалось выставить лот');
-      }
-      return { success: true, mock: true };
-    }
+    const res = await api.post('/market/sell', { inventoryItemId, price });
+    return res.data?.data ?? res.data;
   },
 
   cancel: async (id) => {
-    try {
-      const res = await api.delete(`/market/${id}`);
-      return res.data?.data ?? res.data;
-    } catch (err) {
-      if (err.response && err.response.status >= 400 && err.response.status < 500) {
-        throw new Error(err.response.data?.message || 'Не удалось снять лот');
-      }
-      return { success: true, mock: true };
-    }
+    const res = await api.delete(`/market/${id}`);
+    return res.data?.data ?? res.data;
+  },
+
+  getPriceHistory: async (skinId) => {
+    const res = await api.get(`/market/price-history/${skinId}`);
+    return res.data?.data ?? res.data;
   },
 };

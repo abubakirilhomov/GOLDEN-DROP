@@ -10,6 +10,9 @@ const MarketPage = lazy(() => import('./pages/MarketPage'));
 const InventoryPage = lazy(() => import('./pages/InventoryPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const DepositPage = lazy(() => import('./pages/DepositPage'));
+const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage'));
+const UpgraderPage = lazy(() => import('./pages/UpgraderPage'));
+const BattlesPage = lazy(() => import('./pages/BattlesPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -31,6 +34,23 @@ export const routes = [
         ),
       },
       { path: 'market', element: <MarketPage /> },
+      { path: 'leaderboard', element: <LeaderboardPage /> },
+      {
+        path: 'upgrade',
+        element: (
+          <AuthGuard>
+            <UpgraderPage />
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'battles',
+        element: (
+          <AuthGuard>
+            <BattlesPage />
+          </AuthGuard>
+        ),
+      },
       {
         path: 'inventory',
         element: (

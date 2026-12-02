@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import { FiX, FiCreditCard } from 'react-icons/fi';
 import Button from '../ui/Button';
-import api from '../../api/axios';
+import { userApi } from '../../api/user.api';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useBalanceStore } from '../../store/useBalanceStore';
 
@@ -31,22 +31,18 @@ export default function DepositModal({ isOpen, onClose, neededAmount = 0 }) {
 
     setLoading(true);
     try {
-      let newBalance = currentBalance + numeric;
-      try {
-        const res = await api.post('/user/deposit', { amount: numeric, method: 'card' });
-        const payload = res.data?.data ?? res.data;
-        if (typeof payload?.newBalance === 'number') {
-          newBalance = payload.newBalance;
-        }
-      } catch {
-        // Mock fallback если сервер недоступен или не авторизован
-        await new Promise((r) => setTimeout(r, 400));
-      }
+      const payload = await userApi.deposit(numeric, 'card');
+      const newBalance =
+        typeof payload?.newBalance === 'number'
+          ? payload.newBalance
+          : currentBalance + numeric;
 
       setBalance(newBalance);
       updateBalance(newBalance);
       toast.success(`Баланс пополнен на ${numeric.toLocaleString('ru-RU')} монет`);
       onClose?.();
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message || 'Не удалось пополнить баланс');
     } finally {
       setLoading(false);
     }

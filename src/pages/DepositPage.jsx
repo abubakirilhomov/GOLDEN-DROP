@@ -3,6 +3,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import { useBalanceStore } from '../store/useBalanceStore';
 import Button from '../components/ui/Button';
 import PriceTag from '../components/ui/PriceTag';
+import PromoAndBonus from '../components/wallet/PromoAndBonus';
 import toast from 'react-hot-toast';
 import { FiCreditCard, FiSmartphone, FiDollarSign } from 'react-icons/fi';
 import { userApi } from '../api/user.api';
@@ -44,17 +45,16 @@ export default function DepositPage() {
 
     setIsProcessing(true);
     try {
-      await userApi.deposit(amountToDeposit, paymentMethod);
-      const newBal = currentBalance + Number(amountToDeposit);
+      const res = await userApi.deposit(amountToDeposit, paymentMethod);
+      const newBal = typeof res?.newBalance === 'number' ? res.newBalance : currentBalance + Number(amountToDeposit);
       setBalance(newBal);
       updateBalance(newBal);
-      const transactions = JSON.parse(localStorage.getItem('golden-drop-transactions') || '[]');
-      transactions.unshift({ id: `txn-${Date.now()}`, type: 'deposit', amount: Number(amountToDeposit), balanceAfter: newBal, description: `Пополнение (${paymentMethod})`, createdAt: new Date().toISOString() });
-      localStorage.setItem('golden-drop-transactions', JSON.stringify(transactions));
       toast.success(`Баланс пополнен на ${amountToDeposit} монет`);
     } catch (error) {
-      toast.error(error.message || 'Не удалось выполнить пополнение');
-    } finally { setIsProcessing(false); }
+      toast.error(error.response?.data?.message || error.message || 'Не удалось выполнить пополнение');
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   return (
@@ -167,6 +167,8 @@ export default function DepositPage() {
       >
         Пополнить баланс на {amountToDeposit || 0} монет
       </Button>
+
+      <PromoAndBonus />
     </div>
   );
 }

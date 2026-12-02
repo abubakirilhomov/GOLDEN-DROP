@@ -1,6 +1,6 @@
 # ✅ Завершённые задачи (Done Log)
 
-> **Последнее обновление:** 2026-12-02 19:09
+> **Последнее обновление:** 2026-12-02 19:46
 >
 > Этот файл — лог всех завершённых задач. Агенты записывают сюда задачи после завершения,
 > перенося их из `task.md`. Формат записи описан в `rules.md`.
@@ -11,7 +11,7 @@
 
 | Метрика | Значение |
 |---|---|
-| Всего завершено | 48 |
+| Всего завершено | 51 |
 | Фаза 1 | 9 / 9 |
 | Фаза 2 | 4 / 4 |
 | Фаза 3 | 5 / 5 |
@@ -23,10 +23,35 @@
 | Фаза 9 (Бэкенд v2) | 4 / 4 |
 | Фаза 10 (Бэкенд v3) | 4 / 4 |
 | Фаза 11 (Бэкенд v4) | 4 / 4 |
+| Фаза 13 (Фронтенд API и режимы) | 3 / 3 |
 
 ---
 
 ## Завершённые задачи
+
+### ✅ TASK-901, TASK-902, TASK-903: Фаза 13 — Полная интеграция с API, бонусы, лидеры и игровые режимы
+- **Фаза:** 13
+- **Исполнитель:** Диёр (с AI-агентом)
+- **Период:** 2026-12-02 19:36 → 2026-12-02 19:46
+- **Созданные файлы:**
+  - `src/api/inventory.api.js` — `GET /api/inventory`, `GET /api/inventory/:id`, `POST /api/inventory/:id/sell` (Quick Sell), `POST /api/inventory/trade-up`
+  - `src/api/drops.api.js` — `/api/drops/live`, `/api/drops/best`, `/api/stats`, SSE-стрим `/api/drops/stream`
+  - `src/api/modes.api.js` — API для Апгрейдера, Кейс-баттлов, Достижений, Рефералов и Provably Fair
+  - `src/components/wallet/PromoAndBonus.jsx` — активация промокодов (`POST /api/promo/redeem`) и ежедневный бонус (`POST /api/user/daily-bonus`)
+  - `src/components/layout/NotificationsBell.jsx` — бейдж и дропдаун уведомлений (`GET /api/notifications`, `PATCH /api/notifications/read`)
+  - `src/pages/LeaderboardPage.jsx` — таблица лидеров (`GET /api/leaderboard`)
+  - `src/pages/UpgraderPage.jsx` — страница Апгрейдера скинов (`GET /api/upgrade/targets`, `POST /api/upgrade`)
+  - `src/pages/BattlesPage.jsx` — страница Кейс-баттлов (`GET/POST /api/battles`, `join`, `start`)
+- **Обновлённые файлы:**
+  - `src/api/cases.api.js`, `src/api/market.api.js`, `src/api/user.api.js` — отключён mock fallback, подключены реальные эндпоинты
+  - `src/hooks/useCaseOpen.js` — Quick Sell через `inventoryApi.quickSell`
+  - `src/pages/HomePage.jsx` — реальные статистика, дропы и SSE-стрим `/api/drops/stream`
+  - `src/pages/CasesPage.jsx`, `src/pages/CaseOpenPage.jsx`, `src/pages/InventoryPage.jsx`, `src/pages/MarketPage.jsx`, `src/pages/DepositPage.jsx`, `src/components/wallet/DepositModal.jsx` — работа через реальный API
+  - `src/pages/ProfilePage.jsx` — вкладки «Обзор и история», «Достижения», «Рефералы», «Provably Fair»
+  - `src/components/layout/Header.jsx`, `src/Router.jsx` — навигация и маршруты `/leaderboard`, `/upgrade`, `/battles`
+- **Тестирование:** `npm run build` завершается за 1.90s с кодом 0.
+
+---
 
 ### ✅ TASK-204: Интеграция авторизации с API
 - **Фаза:** 2

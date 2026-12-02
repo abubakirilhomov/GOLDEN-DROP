@@ -268,44 +268,44 @@
 ## Фаза 13 — Полная интеграция фронтенда с API и новые разделы (Диёр)
 
 ### TASK-901 [Диёр]: Интеграция кейсов, инвентаря, маркета и кошелька с `localhost:3001/api`
-- **Статус:** 📋 BACKLOG
+- **Статус:** ✅ DONE
 - **Фаза:** 13
 - **Приоритет:** 🔴 HIGH
 - **Зависимости:** TASK-204
 - **Исполнитель:** Диёр (с AI-агентом)
-- **Начато:** -
+- **Начато:** 2026-12-02 19:36
 - **Прогресс:**
-  - [ ] Подключить реальные эндпоинты `/api/cases`, `/api/inventory`, `/api/market`, `/api/user/deposit`, `/api/user/transactions` без mock fallback
-  - [ ] Подключить Quick Sell (`POST /api/inventory/:id/sell`) на кнопке «Продать» в `CaseOpenResult`
-  - [ ] Подключить SSE-стрим лайв-дропов (`GET /api/drops/stream`) на главной странице
+  - [x] Подключить реальные эндпоинты `/api/cases`, `/api/inventory`, `/api/market`, `/api/user/deposit`, `/api/user/transactions` без mock fallback
+  - [x] Подключить Quick Sell (`POST /api/inventory/:id/sell`) на кнопке «Продать» в `CaseOpenResult`
+  - [x] Подключить SSE-стрим лайв-дропов (`GET /api/drops/stream`) на главной странице
 
 ---
 
 ### TASK-902 [Диёр]: UI промокодов, дейли-бонуса, таблицы лидеров и уведомлений
-- **Статус:** 📋 BACKLOG
+- **Статус:** ✅ DONE
 - **Фаза:** 13
 - **Приоритет:** 🟡 MEDIUM
 - **Зависимости:** TASK-901
 - **Исполнитель:** Диёр (с AI-агентом)
-- **Начато:** -
+- **Начато:** 2026-12-02 19:38
 - **Прогресс:**
-  - [ ] UI таблицы лидеров (`GET /api/leaderboard`)
-  - [ ] UI промокодов и ежедневного бонуса (`POST /api/promo/redeem`, `POST /api/user/daily-bonus`)
-  - [ ] Бейдж и дропдаун уведомлений в `Header` (`GET /api/notifications`, `PATCH /api/notifications/read`)
+  - [x] UI таблицы лидеров (`GET /api/leaderboard`)
+  - [x] UI промокодов и ежедневного бонуса (`POST /api/promo/redeem`, `POST /api/user/daily-bonus`)
+  - [x] Бейдж и дропдаун уведомлений в `Header` (`GET /api/notifications`, `PATCH /api/notifications/read`)
 
 ---
 
 ### TASK-903 [Диёр]: Игровые режимы и профиль (Upgrader, Case Battles, Achievements, Referrals)
-- **Статус:** 📋 BACKLOG
+- **Статус:** ✅ DONE
 - **Фаза:** 13
 - **Приоритет:** 🟡 MEDIUM
 - **Зависимости:** TASK-901
 - **Исполнитель:** Диёр (с AI-агентом)
-- **Начато:** -
+- **Начато:** 2026-12-02 19:45
 - **Прогресс:**
-  - [ ] Страница/раздел Апгрейдера скинов (`GET /api/upgrade/targets`, `POST /api/upgrade`)
-  - [ ] Страница Кейс-баттлов (`GET/POST /api/battles`, `join`, `start`)
-  - [ ] Вкладки в `ProfilePage`: достижения (`/api/achievements`), рефералы (`/api/referrals`) и Provably Fair (`/api/fairness`)
+  - [x] Страница/раздел Апгрейдера скинов (`GET /api/upgrade/targets`, `POST /api/upgrade`)
+  - [x] Страница Кейс-баттлов (`GET/POST /api/battles`, `join`, `start`)
+  - [x] Вкладки в `ProfilePage`: достижения (`/api/achievements`), рефералы (`/api/referrals`) и Provably Fair (`/api/fairness`)
 
 ---
 
@@ -325,13 +325,13 @@
 | 10. Бэкенд v3 (Малик) | 4 | 0 | 0 | 4 |
 | 11. Бэкенд v4 (Малик) | 4 | 0 | 0 | 4 |
 | 12. Бэкенд v5 (Малик) | 3 | 3 | 0 | 0 |
-| 13. Интеграция и режимы (Диёр) | 3 | 3 | 0 | 0 |
-| **Итого** | **54** | **6** | **0** | **48** |
+| 13. Интеграция и режимы (Диёр) | 3 | 0 | 0 | 3 |
+| **Итого** | **54** | **3** | **0** | **51** |
 
 ### Распределение активных задач (Backlog) по исполнителям
 
 | Исполнитель | Скилл | Кол-во задач | Список задач |
 |---|---|---|---|
-| **Диёр (с AI-агентом)** | **7/10** | **3** | `TASK-901`, `TASK-902`, `TASK-903` |
+| **Диёр (с AI-агентом)** | **7/10** | **0** | *Все задачи выполнены* |
 | **Малик (с AI-агентом)** | **Backend** | **3** | `TASK-818`, `TASK-819`, `TASK-820` |
 | **Мустафо (с AI-агентом)** | **5/10** | **0** | *На паузе (пока не участвует)* |

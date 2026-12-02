@@ -6,9 +6,8 @@ import BuyModal from '../components/market/BuyModal';
 import SellModal from '../components/market/SellModal';
 import DepositModal from '../components/wallet/DepositModal';
 import { FiSearch, FiPackage, FiPlus } from 'react-icons/fi';
-import marketData from '../mocks/market.json';
-import inventoryMock from '../mocks/inventory.json';
 import { marketApi } from '../api/market.api';
+import { inventoryApi } from '../api/inventory.api';
 import toast from 'react-hot-toast';
 import { useBalanceStore } from '../store/useBalanceStore';
 import { useAuthStore } from '../store/useAuthStore';
@@ -38,7 +37,7 @@ const RARITY_FILTERS = [
 export default function MarketPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'my'
-  const [listings, setListings] = useState(marketData);
+  const [listings, setListings] = useState([]);
   const [search, setSearch] = useState(searchParams.get('q') || '');
   const [debouncedSearch, setDebouncedSearch] = useState(searchParams.get('q') || '');
   const [sortBy, setSortBy] = useState(searchParams.get('sort') || 'price-asc');
@@ -67,15 +66,28 @@ export default function MarketPage() {
   const currentUserId = user?.id || 'usr-mock';
 
   useEffect(() => {
-    marketApi.getListings().then((data) => {
-      if (Array.isArray(data) && data.length > 0) {
-        setListings(data);
-      }
-    });
-    if (invItems.length === 0 && Array.isArray(inventoryMock)) {
-      setInvItems(inventoryMock, inventoryMock.length);
+    marketApi
+      .getListings()
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setListings(data);
+        }
+      })
+      .catch(() => {
+        toast.error('Не удалось загрузить лоты маркета');
+      });
+
+    if (user?.id) {
+      inventoryApi
+        .getAll()
+        .then((res) => {
+          if (Array.isArray(res.items)) {
+            setInvItems(res.items, res.items.length);
+          }
+        })
+        .catch(() => {});
     }
-  }, []);
+  }, [user?.id, setInvItems]);
 
   useEffect(() => { const timer = setTimeout(() => setDebouncedSearch(search.trim().toLowerCase()), 300); return () => clearTimeout(timer); }, [search]);
   useEffect(() => {

@@ -1,32 +1,40 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import casesData from '../mocks/cases.json';
 import { casesApi } from '../api/cases.api';
 import Button from '../components/ui/Button';
 import PriceTag from '../components/ui/PriceTag';
+import Skeleton from '../components/ui/Skeleton';
 import CaseRoulette from '../components/case/CaseRoulette';
 import CaseContents from '../components/case/CaseContents';
 import CaseOpenResult from '../components/case/CaseOpenResult';
 import { useCaseOpen } from '../hooks/useCaseOpen';
 import { FiArrowLeft, FiZap, FiVolume2, FiVolumeX } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
 export default function CaseOpenPage() {
   const { id } = useParams();
-  const initialCase = casesData.find((c) => c.id === id) || casesData[0];
 
-  const [caseItem, setCaseItem] = useState(initialCase);
+  const [caseItem, setCaseItem] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     let active = true;
-    const localMatch = casesData.find((c) => c.id === id) || casesData[0];
-    setCaseItem(localMatch);
+    setLoading(true);
 
-    casesApi.getById(id).then((data) => {
-      if (active && data && data.id) {
-        setCaseItem(data);
-      }
-    });
+    casesApi
+      .getById(id)
+      .then((data) => {
+        if (active && data && data.id) {
+          setCaseItem(data);
+        }
+      })
+      .catch(() => {
+        if (active) toast.error('Не удалось загрузить кейс');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
     return () => {
       active = false;
@@ -48,6 +56,15 @@ export default function CaseOpenPage() {
 
   const isSpinning = status === 'spinning';
   const showResult = status === 'result';
+
+  if (loading || !caseItem) {
+    return (
+      <div className="flex flex-col gap-6 max-w-5xl mx-auto py-2">
+        <Skeleton className="h-10 w-48 rounded-[4px]" />
+        <Skeleton className="h-80 w-full rounded-[8px]" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-8 max-w-5xl mx-auto py-2">

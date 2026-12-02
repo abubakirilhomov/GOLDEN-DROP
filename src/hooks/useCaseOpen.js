@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { casesApi } from '../api/cases.api';
-import api from '../api/axios';
+import { inventoryApi } from '../api/inventory.api';
 import { useAuthStore } from '../store/useAuthStore';
 import { useBalanceStore } from '../store/useBalanceStore';
 import { useInventoryStore } from '../store/useInventoryStore';
@@ -80,7 +80,7 @@ export function useCaseOpen(caseItem) {
           setStatus('spinning');
         }
       } catch (err) {
-        toast.error(err.message || 'Ошибка при открытии кейса');
+        toast.error(err.response?.data?.message || err.message || 'Ошибка при открытии кейса');
         setStatus('idle');
       }
     },
@@ -104,28 +104,28 @@ export function useCaseOpen(caseItem) {
   }, [wonItems]);
 
   const handleSellAll = useCallback(
-    async (items, totalValue) => {
-      // Пробуем продать на бэкенде, если эндпоинт доступен, иначе обновляем локально
-      let soldViaApi = false;
+    async (items) => {
       try {
-        for (const item of items) {
-          await api.post(`/inventory/${item.id}/sell`);
-        }
-        soldViaApi = true;
-      } catch {
-        soldViaApi = false;
-      }
+        let latestBalance = null;
+        let totalSoldFor = 0;
 
-      items.forEach((item) => removeItem(item.id));
-      const nextBal = currentBalance + totalValue;
-      setBalance(nextBal);
-      updateBalance(nextBal);
-      setStatus('idle');
-      toast.success(
-        soldViaApi
-          ? `Продано за ${totalValue} монет`
-          : `Продано за ${totalValue} монет`,
-      );
+        for (const item of items) {
+          const res = await inventoryApi.quickSell(item.id);
+          removeItem(item.id);
+          if (typeof res?.newBalance === 'number') {
+            latestBalance = res.newBalance;
+          }
+          totalSoldFor += Number(res?.soldFor ?? res?.price ?? Math.round((item.price || 0) * 0.85));
+        }
+
+        const nextBal = typeof latestBalance === 'number' ? latestBalance : currentBalance + totalSoldFor;
+        setBalance(nextBal);
+        updateBalance(nextBal);
+        setStatus('idle');
+        toast.success(`Продано за ${totalSoldFor.toLocaleString('ru-RU')} монет`);
+      } catch (err) {
+        toast.error(err.response?.data?.message || err.message || 'Не удалось продать предмет');
+      }
     },
     [currentBalance, removeItem, setBalance, updateBalance],
   );

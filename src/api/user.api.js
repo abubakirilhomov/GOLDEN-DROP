@@ -1,23 +1,53 @@
 import api from './axios';
-import mockTransactions from '../mocks/transactions.json';
 
 export const userApi = {
-  deposit: async (amount, paymentMethod) => {
-    try {
-      const response = await api.post('/user/deposit', { amount, paymentMethod });
-      return response.data?.data ?? response.data;
-    } catch (error) {
-      if (error.response) throw new Error(error.response.data?.message || 'Не удалось пополнить баланс');
-      return { success: true, mock: true, amount };
-    }
+  getProfile: async () => {
+    const res = await api.get('/user/profile');
+    return res.data?.data ?? res.data;
   },
-  getTransactions: async () => {
-    try {
-      const response = await api.get('/user/transactions');
-      return response.data?.data ?? response.data;
-    } catch {
-      const saved = JSON.parse(localStorage.getItem('golden-drop-transactions') || '[]');
-      return saved.length ? saved : mockTransactions;
-    }
+
+  updateProfile: async (data) => {
+    const res = await api.put('/user/profile', data);
+    return res.data?.data ?? res.data;
+  },
+
+  getBalance: async () => {
+    const res = await api.get('/user/balance');
+    return res.data?.data ?? res.data;
+  },
+
+  deposit: async (amount, method = 'card') => {
+    const res = await api.post('/user/deposit', { amount, method });
+    return res.data?.data ?? res.data;
+  },
+
+  getTransactions: async (params) => {
+    const res = await api.get('/user/transactions', { params });
+    return res.data?.data ?? res.data;
+  },
+
+  claimDailyBonus: async () => {
+    const res = await api.post('/user/daily-bonus');
+    return res.data?.data ?? res.data;
+  },
+
+  redeemPromo: async (code) => {
+    const res = await api.post('/promo/redeem', { code });
+    return res.data?.data ?? res.data;
+  },
+
+  getLeaderboard: async (type = 'inventory_value') => {
+    const res = await api.get('/leaderboard', { params: { type } });
+    return res.data?.data ?? res.data;
+  },
+
+  getNotifications: async () => {
+    const res = await api.get('/notifications');
+    return res.data?.data ?? res.data;
+  },
+
+  markNotificationsRead: async (ids) => {
+    const res = await api.patch('/notifications/read', ids ? { ids } : {});
+    return res.data?.data ?? res.data;
   },
 };

@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useBalanceStore } from '../../store/useBalanceStore';
 import BalanceDisplay from '../wallet/BalanceDisplay';
+import NotificationsBell from './NotificationsBell';
 import { FiBriefcase, FiUser, FiLogOut, FiMenu, FiX } from 'react-icons/fi';
 
 export default function Header() {
@@ -47,6 +48,15 @@ export default function Header() {
           <NavLink to="/inventory" className={navLinkClass}>
             Инвентарь
           </NavLink>
+          <NavLink to="/upgrade" className={navLinkClass}>
+            Апгрейд
+          </NavLink>
+          <NavLink to="/battles" className={navLinkClass}>
+            Баттлы
+          </NavLink>
+          <NavLink to="/leaderboard" className={navLinkClass}>
+            Лидеры
+          </NavLink>
         </nav>
 
         {/* Правая часть: баланс и профиль */}
@@ -55,6 +65,7 @@ export default function Header() {
             <>
               {/* Плашка баланса с анимацией */}
               <BalanceDisplay balance={currentBalance} />
+              <NotificationsBell />
 
               {/* Дропдаун профиля */}
               <div className="dropdown dropdown-end">
