@@ -1,8 +1,9 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HelmetProvider } from 'react-helmet-async';
 import ErrorBoundary from './components/ui/ErrorBoundary';
+import { useAuthStore } from './store/useAuthStore';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -14,6 +15,15 @@ const queryClient = new QueryClient({
 });
 
 export default function App({ children }) {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const fetchUser = useAuthStore((state) => state.fetchUser);
+
+  useEffect(() => {
+    if (isAuthenticated && localStorage.getItem('token')) {
+      void fetchUser();
+    }
+  }, [fetchUser, isAuthenticated]);
+
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>

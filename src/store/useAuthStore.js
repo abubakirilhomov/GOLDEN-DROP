@@ -12,20 +12,7 @@ export const useAuthStore = create(
       isAuthenticated: false,
       isLoading: false,
 
-      login: async (credentials, maybeToken) => {
-        // Direct invocation with user object and token
-        if (typeof credentials === 'object' && credentials !== null && (maybeToken || credentials.id)) {
-          const user = credentials;
-          const token = maybeToken || 'mock-jwt-token';
-          localStorage.setItem('token', token);
-          if (typeof user.balance === 'number') {
-            useBalanceStore.getState().setBalance(user.balance);
-          }
-          set({ user, token, isAuthenticated: true, isLoading: false });
-          return { success: true, user };
-        }
-
-        // Standard auth flow with credentials { email, password }
+      login: async (credentials) => {
         set({ isLoading: true });
         try {
           const res = await authApi.login(credentials);
@@ -103,7 +90,12 @@ export const useAuthStore = create(
             if (typeof data.user.balance === 'number') {
               useBalanceStore.getState().setBalance(data.user.balance);
             }
-            set({ user: data.user, isAuthenticated: true });
+            set({
+              user: data.user,
+              token: localStorage.getItem('token'),
+              refreshToken: localStorage.getItem('refreshToken'),
+              isAuthenticated: true,
+            });
           }
         } catch {
           get().logout();

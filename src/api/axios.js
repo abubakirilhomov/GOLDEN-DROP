@@ -47,7 +47,8 @@ api.interceptors.response.use(
               });
           }
           const res = await refreshPromise;
-          const { token: newToken, refreshToken: newRefresh } = res.data;
+          const payload = res.data?.data ?? res.data;
+          const { token: newToken, refreshToken: newRefresh } = payload;
           if (newToken) {
             localStorage.setItem('token', newToken);
             if (newRefresh) localStorage.setItem('refreshToken', newRefresh);
@@ -60,6 +61,7 @@ api.interceptors.response.use(
         }
       } else {
         localStorage.removeItem('token');
+        localStorage.removeItem('refreshToken');
       }
     }
 
