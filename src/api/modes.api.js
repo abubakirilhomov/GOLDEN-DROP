@@ -4,22 +4,30 @@ export const modesApi = {
   // Upgrader
   getUpgradeTargets: async (params) => {
     const res = await api.get('/upgrade/targets', { params });
-    return res.data?.data ?? res.data;
+    return res.data?.targets ?? res.data?.data ?? res.data ?? [];
   },
 
-  upgrade: async ({ inventoryItemId, targetSkinId }) => {
-    const res = await api.post('/upgrade', { inventoryItemId, targetSkinId });
+  upgrade: async ({ inventoryItemId, targetSkinId, multiplier }) => {
+    const res = await api.post('/upgrade', {
+      itemIds: [inventoryItemId],
+      targetSkinId,
+      ...(multiplier ? { multiplier } : {}),
+    });
     return res.data?.data ?? res.data;
   },
 
   // Case Battles
   getBattles: async (params) => {
     const res = await api.get('/battles', { params });
-    return res.data?.data ?? res.data;
+    return res.data?.battles ?? res.data?.data ?? res.data ?? [];
   },
 
   createBattle: async ({ caseId, maxPlayers = 2 }) => {
-    const res = await api.post('/battles', { caseId, maxPlayers });
+    const mode = maxPlayers === 3 ? '1v1v1' : '1v1';
+    const res = await api.post('/battles', {
+      caseIds: [caseId],
+      mode,
+    });
     return res.data?.data ?? res.data;
   },
 
@@ -36,7 +44,7 @@ export const modesApi = {
   // Achievements
   getAchievements: async () => {
     const res = await api.get('/achievements');
-    return res.data?.data ?? res.data;
+    return res.data?.achievements ?? res.data?.data ?? res.data ?? [];
   },
 
   claimAchievement: async (id) => {

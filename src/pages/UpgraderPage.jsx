@@ -8,6 +8,10 @@ import Skeleton from '../components/ui/Skeleton';
 import { inventoryApi } from '../api/inventory.api';
 import { modesApi } from '../api/modes.api';
 
+function getTargetPrice(t) {
+  return Number(t?.estimatedPrice ?? t?.price ?? t?.maxPrice ?? t?.minPrice ?? 0);
+}
+
 export default function UpgraderPage() {
   const [inventory, setInventory] = useState([]);
   const [targets, setTargets] = useState([]);
@@ -26,9 +30,15 @@ export default function UpgraderPage() {
       ]);
       const freeItems = (invRes.items || []).filter((i) => !i.isListed);
       setInventory(freeItems);
-      const targetList = Array.isArray(targetsRes) ? targetsRes : targetsRes?.items || [];
+      const targetList = Array.isArray(targetsRes) ? targetsRes : targetsRes?.targets || targetsRes?.items || [];
       setTargets(targetList);
-      if (freeItems.length && !selectedSource) setSelectedSource(freeItems[0]);
+
+      // Выбираем по умолчанию предмет, для которого точно есть более дорогие цели
+      if (freeItems.length && !selectedSource) {
+        const maxTargetPrice = Math.max(0, ...targetList.map(getTargetPrice));
+        const upgradable = freeItems.find((i) => Number(i.price) < maxTargetPrice) || freeItems[0];
+        setSelectedSource(upgradable);
+      }
     } catch {
       toast.error('Не удалось загрузить данные апгрейдера');
     } finally {
@@ -40,11 +50,10 @@ export default function UpgraderPage() {
     loadData();
   }, []);
 
-  // Расчёт шанса успеха: (sourcePrice / targetPrice) * 0.9, макс 80%
   const { chance, multiplier } = useMemo(() => {
     if (!selectedSource || !selectedTarget) return { chance: 0, multiplier: 0 };
     const srcPrice = Number(selectedSource.price) || 1;
-    const tgtPrice = Number(selectedTarget.price ?? selectedTarget.minPrice) || 100;
+    const tgtPrice = getTargetPrice(selectedTarget) || 100;
     if (tgtPrice <= srcPrice) return { chance: 0, multiplier: 1 };
     const raw = (srcPrice / tgtPrice) * 90;
     return {
@@ -56,7 +65,9 @@ export default function UpgraderPage() {
   const eligibleTargets = useMemo(() => {
     if (!selectedSource) return targets;
     const srcPrice = Number(selectedSource.price) || 0;
-    return targets.filter((t) => Number(t.price ?? t.minPrice ?? 0) > srcPrice);
+    return targets
+      .filter((t) => getTargetPrice(t) > srcPrice)
+      .sort((a, b) => getTargetPrice(a) - getTargetPrice(b));
   }, [targets, selectedSource]);
 
   const handleUpgrade = async () => {
@@ -70,7 +81,8 @@ export default function UpgraderPage() {
     try {
       const res = await modesApi.upgrade({
         inventoryItemId: selectedSource.id,
-        targetSkinId: selectedTarget.id || selectedTarget.skinId,
+        targetSkinId: selectedTarget.skinId || selectedTarget.id,
+        multiplier: multiplier > 1 ? multiplier : undefined,
       });
       const won = Boolean(res?.won ?? res?.success);
       setResult({
@@ -87,6 +99,7 @@ export default function UpgraderPage() {
       }
 
       setSelectedSource(null);
+      setSelectedTarget(null);
       await loadData();
     } catch (err) {
       toast.error(err.response?.data?.message || err.message || 'Ошибка апгрейда');
@@ -106,7 +119,6 @@ export default function UpgraderPage() {
 
       {/* Центральная панель шанса и запуска */}
       <section className="bg-[#1B1E25] border border-[#2D323D] rounded-[8px] p-6 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
-        {/* Выбранный ваш скин */}
         <div className="bg-[#13151A] border border-[#2D323D] rounded-[8px] p-4 flex flex-col items-center justify-center min-h-[160px] gap-2 text-center">
           {selectedSource ? (
             <>
@@ -125,7 +137,6 @@ export default function UpgraderPage() {
           )}
         </div>
 
-        {/* Шанс и кнопка */}
         <div className="flex flex-col items-center gap-4">
           <div className="w-36 h-36 rounded-full border-4 border-[#2D323D] bg-[#13151A] flex flex-col items-center justify-center relative">
             <span className="font-heading text-3xl text-[#E8A33D] tabular-nums">
@@ -164,7 +175,6 @@ export default function UpgraderPage() {
           )}
         </div>
 
-        {/* Выбранный целевой скин */}
         <div className="bg-[#13151A] border border-[#2D323D] rounded-[8px] p-4 flex flex-col items-center justify-center min-h-[160px] gap-2 text-center">
           {selectedTarget ? (
             <>
@@ -176,7 +186,7 @@ export default function UpgraderPage() {
               <p className="text-sm font-medium text-[#E8EAEE] line-clamp-1">
                 {selectedTarget.name}
               </p>
-              <PriceTag price={selectedTarget.price ?? selectedTarget.minPrice} size="sm" />
+              <PriceTag price={getTargetPrice(selectedTarget)} size="sm" />
             </>
           ) : (
             <span className="text-xs text-[#8C93A1]">Выберите желаемый скин справа ниже</span>
@@ -184,7 +194,6 @@ export default function UpgraderPage() {
         </div>
       </section>
 
-      {/* Списки выбора */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Skeleton className="h-64 rounded-[8px]" />
@@ -192,7 +201,6 @@ export default function UpgraderPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Ваш инвентарь */}
           <div className="flex flex-col gap-3">
             <h2 className="font-heading text-xl text-[#E8EAEE]">
               Ваш инвентарь ({inventory.length})
@@ -227,38 +235,43 @@ export default function UpgraderPage() {
             </div>
           </div>
 
-          {/* Целевые скины */}
           <div className="flex flex-col gap-3">
             <h2 className="font-heading text-xl text-[#E8EAEE]">
               Целевые скины ({eligibleTargets.length})
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-96 overflow-y-auto pr-1">
-              {eligibleTargets.map((tgt) => {
-                const tgtId = tgt.id || tgt.skinId;
-                const isSel = (selectedTarget?.id || selectedTarget?.skinId) === tgtId;
-                return (
-                  <button
-                    key={tgtId}
-                    type="button"
-                    onClick={() => setSelectedTarget(tgt)}
-                    className={`text-left p-2.5 rounded-[8px] border transition-colors cursor-pointer flex flex-col gap-1.5 ${
-                      isSel
-                        ? 'bg-[#232731] border-[#E8A33D]'
-                        : 'bg-[#1B1E25] border-[#2D323D] hover:border-[#8C93A1]'
-                    }`}
-                  >
-                    <Badge rarity={tgt.rarity} />
-                    <img
-                      src={tgt.image}
-                      alt={tgt.name}
-                      className="h-14 w-full object-contain"
-                    />
-                    <p className="text-xs text-[#E8EAEE] truncate">{tgt.name}</p>
-                    <PriceTag price={tgt.price ?? tgt.minPrice} size="xs" />
-                  </button>
-                );
-              })}
-            </div>
+            {eligibleTargets.length === 0 ? (
+              <div className="bg-[#1B1E25] border border-[#2D323D] rounded-[8px] p-6 text-center text-xs text-[#8C93A1]">
+                Выбранный скин дороже всех доступных целей. Выберите более дешёвый скин из инвентаря слева.
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-96 overflow-y-auto pr-1">
+                {eligibleTargets.map((tgt) => {
+                  const tgtId = tgt.skinId || tgt.id;
+                  const isSel = (selectedTarget?.skinId || selectedTarget?.id) === tgtId;
+                  return (
+                    <button
+                      key={tgtId}
+                      type="button"
+                      onClick={() => setSelectedTarget(tgt)}
+                      className={`text-left p-2.5 rounded-[8px] border transition-colors cursor-pointer flex flex-col gap-1.5 ${
+                        isSel
+                          ? 'bg-[#232731] border-[#E8A33D]'
+                          : 'bg-[#1B1E25] border-[#2D323D] hover:border-[#8C93A1]'
+                      }`}
+                    >
+                      <Badge rarity={tgt.rarity} />
+                      <img
+                        src={tgt.image}
+                        alt={tgt.name}
+                        className="h-14 w-full object-contain"
+                      />
+                      <p className="text-xs text-[#E8EAEE] truncate">{tgt.name}</p>
+                      <PriceTag price={getTargetPrice(tgt)} size="xs" />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}

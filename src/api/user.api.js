@@ -36,14 +36,14 @@ export const userApi = {
     return res.data?.data ?? res.data;
   },
 
-  getLeaderboard: async (type = 'inventory_value') => {
-    const res = await api.get('/leaderboard', { params: { type } });
-    return res.data?.data ?? res.data;
+  getLeaderboard: async (sort = 'inventory_value') => {
+    const res = await api.get('/leaderboard', { params: { sort } });
+    return res.data?.leaderboard ?? res.data?.data ?? res.data ?? [];
   },
 
   getNotifications: async () => {
     const res = await api.get('/notifications');
-    return res.data?.data ?? res.data;
+    return res.data?.notifications ?? res.data?.data ?? res.data ?? [];
   },
 
   markNotificationsRead: async (ids) => {

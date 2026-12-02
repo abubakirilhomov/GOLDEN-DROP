@@ -121,11 +121,23 @@ export default function LeaderboardPage() {
                 <div className="shrink-0 text-right">
                   {type === 'cases_opened' ? (
                     <span className="font-heading text-lg text-[#E8EAEE] tabular-nums">
-                      {Number(entry.value ?? entry.casesOpened ?? 0).toLocaleString('ru-RU')} кейсов
+                      {Number(entry.casesOpened ?? entry.value ?? 0).toLocaleString('ru-RU')} кейсов
                     </span>
+                  ) : type === 'best_drop' ? (
+                    <div className="flex flex-col items-end">
+                      <PriceTag
+                        price={Number(entry.bestDrop?.value ?? entry.bestDropValue ?? entry.value ?? 0)}
+                        size="md"
+                      />
+                      {entry.bestDrop?.name && (
+                        <span className="text-[11px] text-[#8C93A1] truncate max-w-[180px]">
+                          {entry.bestDrop.name}
+                        </span>
+                      )}
+                    </div>
                   ) : (
                     <PriceTag
-                      price={Number(entry.value ?? entry.totalValue ?? entry.bestDropValue ?? 0)}
+                      price={Number(entry.inventoryValue ?? entry.totalValue ?? entry.value ?? 0)}
                       size="md"
                     />
                   )}

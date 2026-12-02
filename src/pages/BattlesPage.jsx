@@ -128,20 +128,23 @@ export default function BattlesPage() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs text-[#8C93A1]">Игроков</label>
+          <label className="text-xs text-[#8C93A1]">Режим</label>
           <div className="flex gap-1.5">
-            {[2, 3, 4].map((num) => (
+            {[
+              { count: 2, label: '1v1' },
+              { count: 3, label: '1v1v1' },
+            ].map((opt) => (
               <button
-                key={num}
+                key={opt.count}
                 type="button"
-                onClick={() => setMaxPlayers(num)}
+                onClick={() => setMaxPlayers(opt.count)}
                 className={`h-11 px-4 rounded-[4px] text-sm font-semibold border cursor-pointer transition-colors ${
-                  maxPlayers === num
+                  maxPlayers === opt.count
                     ? 'bg-[#E8A33D]/15 border-[#E8A33D] text-[#E8A33D]'
                     : 'bg-[#13151A] border-[#2D323D] text-[#8C93A1] hover:text-[#E8EAEE]'
                 }`}
               >
-                {num}P
+                {opt.label}
               </button>
             ))}
           </div>
